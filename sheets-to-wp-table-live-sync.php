@@ -4,7 +4,7 @@
  * Plugin Name:       Sheets To WP Table Live Sync
  * Plugin URI:        https://wppool.dev/sheets-to-wp-table-live-sync/
  * Description:       Display Google Spreadsheet data to WordPress table in just a few clicks and keep the data always synced. Organize and display all your spreadsheet data in your WordPress quickly and effortlessly.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.0
  * Requires PHP:      5.4
  * Author:            WPPOOL
@@ -18,7 +18,7 @@
 defined('ABSPATH') || wp_die(__('You can\'t access this page', 'sheetstowptable'));
 
 if (!defined('GSWPTS_VERSION')) {
-    define('GSWPTS_VERSION', '1.0.0');
+    define('GSWPTS_VERSION', '1.0.1');
 }
 
 if (!defined('GSWPTS_BASE_PATH')) {
@@ -33,7 +33,6 @@ if (!defined('PlUGIN_NAME')) {
     define('PlUGIN_NAME', 'Sheets To WP Table Live Sync');
 }
 
-
 if (!file_exists(GSWPTS_BASE_PATH . 'vendor/autoload.php')) {
     return;
 }
@@ -47,6 +46,7 @@ final class SheetsToWPTableLiveSync {
         if ($this->version_check() == 'version_low') return;
         $this->register_active_deactive_hooks();
         $this->plugins_check();
+        $this->appseroInit();
     }
 
     public function version_check() {
@@ -107,6 +107,16 @@ final class SheetsToWPTableLiveSync {
             sprintf('<a href="%s">%s</a>', esc_url(admin_url('admin.php?page=gswpts-general-settings')), esc_html__('General Settings', 'sheetstowptable')),
         );
         return array_merge($links, $mylinks);
+    }
+    public function appseroInit(){
+        if( ! class_exists( 'Appsero\Client' ) ) {
+            require_once __DIR__ . '/appsero/src/Client.php';
+        }
+      
+        $client = new Appsero\Client( 'e8bb9069-1a77-457b-b1e3-a961ce950e2f', 'Sheets To WP Table Live Sync', __FILE__ );
+      
+          // Active insights
+        $client->insights()->init();
     }
 }
 
