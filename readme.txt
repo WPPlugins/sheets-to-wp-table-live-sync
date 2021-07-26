@@ -4,7 +4,7 @@ Tags: google sheets, wordpress tables, data tables, gutenberg blocks, tables
 Requires at least: 5.0
 Tested up to: 5.7
 Requires PHP: 5.4
-Stable tag: 2.3.4
+Stable tag: 2.3.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,13 @@ After you set up a table, a shortcode is generated automatically. All you need t
 🚀  [Get The PRO Version](https://wppool.dev/sheets-to-wp-table-live-sync/) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
 
 
+=== 🔥 More Awesome Plugins === 
+If you like Sheets To WP Table Live Sync, then consider checking out our other awesome projects:
+
+🌓 **[WP Dark Mode](https://wordpress.org/plugins/wp-dark-mode/)**  - Use WP Dark Mode plugin to create a stunning dark version for your WordPress website. WP Dark Mode works automatically without going into any complicated settings.
+
+🎥 **[Easy Video Reviews](https://wordpress.org/plugins/easy-video-reviews/)**  - Easy Video Reviews is the best and easiest video review plugin for WordPress. Your customers can record and send video testimonials right from their browser, and you can manage and showcase anywhere on your WordPress website.
+
 
 ## Privacy Policy 
 Sheets To WP Table Live Sync uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
@@ -159,8 +166,11 @@ We have a 14 days refund policy. Please email us at support@wppool.dev explainin
 For instant support please send us a message on our Facebook page or you also contact us through https://wppool.dev/contact/.
 
 
-=== Changelog ===
+== Changelog ==
 
+= 2.3.5 =
+* Improvement: Improved popup design
+* Added: Added table edit link on frontend
 
 = 2.3.4 =
 * Fix: Table pagination style fixed
