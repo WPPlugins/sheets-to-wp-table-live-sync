@@ -2,9 +2,9 @@
 Contributors: wppool, azizultex, devdrarif, wpdarkmode
 Tags: google sheets, wordpress tables, data tables, gutenberg blocks, tables
 Requires at least: 5.0
-Tested up to: 5.7
+Tested up to: 5.8
 Requires PHP: 5.4
-Stable tag: 2.3.5
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,6 +118,7 @@ If you like Sheets To WP Table Live Sync, then consider checking out our other a
 🎥 **[Easy Video Reviews](https://wordpress.org/plugins/easy-video-reviews/)**  - Easy Video Reviews is the best and easiest video review plugin for WordPress. Your customers can record and send video testimonials right from their browser, and you can manage and showcase anywhere on your WordPress website.
 
 
+
 ## Privacy Policy 
 Sheets To WP Table Live Sync uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
 
@@ -167,6 +168,15 @@ For instant support please send us a message on our Facebook page or you also co
 
 
 == Changelog ==
+
+= 2.4.0 =
+* Improvement: Improved admin UI/UX
+* Improvement: Improved responsive table feature
+* Fixed: Fixed table caching issue & other small bug fixed
+* Added: Added popup to each individual pro feature
+* Added: Added step by step table creation procedure
+* Added: Added each individual and general settings tooltip hint
+* Added: Added collapsible table feature
 
 = 2.3.5 =
 * Improvement: Improved popup design
