@@ -69,7 +69,8 @@ var HW_config = {
             </div>
 
             <!-- Start create table button -->
-            <a class="positive ui button mr-2 float-left" style="font-size: 1.03rem; position: relative;top: -55px;"
+            <a class="positive ui button mr-2 float-left transition hidden create_table_btn"
+                style="font-size: 1.03rem; position: relative;top: -55px;"
                 href="<?php echo esc_url(admin_url('admin.php?page=gswpts-dashboard&subpage=create-table')); ?>">
                 <?php _e('Create Table', 'sheetstowptable');?> &nbsp; <i class="fas fa-plus"></i>
             </a>
