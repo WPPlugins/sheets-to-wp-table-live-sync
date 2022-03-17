@@ -1,19 +1,65 @@
 <?php
 
-$url = 'https://wppool.dev/wp-json/wppool/plugin_offers';
 
-$res = wp_remote_get($url);
+if ( ! function_exists( 'get_wppool_offer' ) ) {
+
+    function get_wppool_offer( $plugin_name = 'Sheets to WP Table Live Sync' ) {
+
+        # Get transient data if available
+        $data = get_transient('wppool_offer_data');
+
+        if ( ! $data ) {
+
+            # get remote data from wppool
+            $url      = "https://docs.google.com/spreadsheets/export?format=csv&id=1D9ULWJj0f1mnXAE2rCwbVsDcKBTBpohPv9CarLOMJbo&gid=0";
+            $response = wp_remote_get($url);
+
+            if ( ! is_wp_error( $response ) ) {
+
+                $response = wp_remote_retrieve_body($response);
+
+                if ( ! empty( $response ) ) {
+
+                    $csv  = array_map( 'str_getcsv', explode( "\n", $response ) );
+                    $data = [];
+
+                    for ( $i = 1; $i < count($csv); $i++ ) {
+                        if ( !empty( $csv[$i][0] ) ) {
+                            $data[$i] = array_combine( $csv[0], $csv[$i] );
+                        }
+                    }
+
+                    # updates every hour
+                    set_transient('wppool_offer_data', $data, HOUR_IN_SECONDS);
+                }
+            } else {
+                $data = false;
+            }
+        }
+
+        if ( $data && $plugin_name ) {
+            $data = array_filter( $data, function ( $item ) use ( $plugin_name ) {
+                return $item['plugin'] == $plugin_name;
+            });
+
+            if ( ! empty( $data ) ) {
+                $data = array_values($data)[0];
+            } else {
+                $data = false;
+            }
+        }
+
+        return $data;
+    }
+}
+
+$data = get_wppool_offer();
 
 $discountPercentage = '';
 
-if (!is_wp_error($res)) {
-    $json = wp_remote_retrieve_body($res);
-
-    $data = json_decode($json);
-
-    $date = date('Y-m-d-H-i', strtotime($data->counter_time));
-
-    $date_parts = explode('-', $date);
+if ( ! empty( $data ) ) {
+    $date = date( 'Y-m-d-H-i', strtotime( $data['counter_time'] ) );
+    $date_parts = explode( '-', $date );
 
     $countdown_time = [
         'year'   => $date_parts[0],
@@ -23,9 +69,8 @@ if (!is_wp_error($res)) {
         'minute' => $date_parts[4]
     ];
 
-    $discountPercentage = $data->sheets_to_table_live_sync->discount;
+    $discountPercentage = $data['discount'];
 }
-
 ?>
 
 
@@ -50,7 +95,7 @@ if (!is_wp_error($res)) {
                     <h2>get <span><?php echo esc_html($discountPercentage) ?>%</span> off</h2>
                 </div>
 
-                <div id="offer_limit" data-limit="<?php echo $data->counter_time; ?>">
+                <div id="offer_limit" data-limit="<?php echo $data['counter_time']; ?>">
                     <ul>
                         <li>
                             <p class="time">00 <span>:</span></p>

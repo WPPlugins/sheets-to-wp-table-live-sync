@@ -29,7 +29,30 @@ class ComposerStaticInitb90d4c6ba2afc6198d5c11959ce974d6
     );
 
     public static $classMap = array (
+        'Appsero\\Client' => __DIR__ . '/..' . '/appsero/client/src/Client.php',
+        'Appsero\\Insights' => __DIR__ . '/..' . '/appsero/client/src/Insights.php',
+        'Appsero\\License' => __DIR__ . '/..' . '/appsero/client/src/License.php',
+        'Appsero\\Updater' => __DIR__ . '/..' . '/appsero/client/src/Updater.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'GSWPTS\\includes\\PluginBase' => __DIR__ . '/../..' . '/includes/PluginBase.php',
+        'GSWPTS\\includes\\classes\\ClassSortcode' => __DIR__ . '/../..' . '/includes/classes/ClassSortcode.php',
+        'GSWPTS\\includes\\classes\\DbTables' => __DIR__ . '/../..' . '/includes/classes/DbTables.php',
+        'GSWPTS\\includes\\classes\\EnqueueFiles' => __DIR__ . '/../..' . '/includes/classes/EnqueueFiles.php',
+        'GSWPTS\\includes\\classes\\GlobalClass' => __DIR__ . '/../..' . '/includes/classes/GlobalClass.php',
+        'GSWPTS\\includes\\classes\\Hooks' => __DIR__ . '/../..' . '/includes/classes/Hooks.php',
+        'GSWPTS\\includes\\classes\\SettingsApi' => __DIR__ . '/../..' . '/includes/classes/SettingsApi.php',
+        'GSWPTS\\includes\\classes\\controller\\AdminMenus' => __DIR__ . '/../..' . '/includes/classes/controller/AdminMenus.php',
+        'GSWPTS\\includes\\classes\\controller\\AjaxHandler' => __DIR__ . '/../..' . '/includes/classes/controller/AjaxHandler.php',
+        'GSWPTS\\includes\\classes\\controller\\ajax\\FetchProducts' => __DIR__ . '/../..' . '/includes/classes/controller/ajax/FetchProducts.php',
+        'GSWPTS\\includes\\classes\\controller\\ajax\\ManageNotices' => __DIR__ . '/../..' . '/includes/classes/controller/ajax/ManageNotices.php',
+        'GSWPTS\\includes\\classes\\controller\\ajax\\RemoteClass' => __DIR__ . '/../..' . '/includes/classes/controller/ajax/RemoteClass.php',
+        'GSWPTS\\includes\\classes\\controller\\ajax\\SheetCreation' => __DIR__ . '/../..' . '/includes/classes/controller/ajax/SheetCreation.php',
+        'GSWPTS\\includes\\classes\\controller\\ajax\\SheetFetching' => __DIR__ . '/../..' . '/includes/classes/controller/ajax/SheetFetching.php',
+        'GSWPTS\\includes\\classes\\controller\\ajax\\TabChanges' => __DIR__ . '/../..' . '/includes/classes/controller/ajax/TabChanges.php',
+        'GSWPTS\\includes\\classes\\controller\\ajax\\TabFetch' => __DIR__ . '/../..' . '/includes/classes/controller/ajax/TabFetch.php',
+        'GSWPTS\\includes\\classes\\controller\\ajax\\TabNameToggle' => __DIR__ . '/../..' . '/includes/classes/controller/ajax/TabNameToggle.php',
+        'GSWPTS\\includes\\classes\\controller\\ajax\\TableFetch' => __DIR__ . '/../..' . '/includes/classes/controller/ajax/TableFetch.php',
+        'GSWPTS\\includes\\classes\\controller\\ajax\\UdTables' => __DIR__ . '/../..' . '/includes/classes/controller/ajax/UdTables.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
