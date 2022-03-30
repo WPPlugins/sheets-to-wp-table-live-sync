@@ -53,7 +53,12 @@ if ( ! function_exists( 'get_wppool_offer' ) ) {
     }
 }
 
-$data = get_wppool_offer();
+if ( ! class_exists( '\WPPOOL\Product' ) ) {
+    require_once GSWPTS_BASE_PATH . 'includes/lib/wppool.product.php';
+}
+
+$tableSync = new \WPPOOL\Product( 'sheets_to_wp_table_live_sync' );
+$data      = $tableSync->offer();
 
 $discountPercentage = '';
 

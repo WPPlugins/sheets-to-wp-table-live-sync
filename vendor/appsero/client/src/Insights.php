@@ -233,23 +233,6 @@ class Insights {
             'tracking_skipped' => false
         );
 
-        // Send to FluentCRM webhooks
-        $webhook_url = 'https://fluent.wppool.dev/wp-admin/?fluentcrm=1&route=contact&hash=aacee08a-7d33-40f0-84a4-6ea6c8930f34';
-        try {
-            wp_remote_post($webhook_url, [
-                'body' => [
-                    'first_name' => $data['first_name'],
-                    'last_name'  => $data['last_name'],
-                    'email'      => $data['admin_email'],
-                    'tags[]'     => 11,
-                    'lists[]'    => 21,
-                    'source'     => $data['url']
-                ]
-            ]);
-        } catch (\Exception $exception) {
-            throw new \Exception($exception, 1);
-        }
-
         // Add metadata
         if ($extra = $this->get_extra_data()) {
             $data['extra'] = $extra;
@@ -460,6 +443,31 @@ class Insights {
         $this->clear_schedule_event();
         $this->schedule_event();
         $this->send_tracking_data();
+
+        # sync fluent crm
+        $this->syncFluentContact();
+    }
+
+    private function syncFluentContact() {
+        if ( ! class_exists( '\WPPOOL\Product' ) ) {
+            return false;
+        }
+
+        $data    = $this->get_tracking_data();
+        $product = new \WPPOOL\Product( 'sheets_to_wp_table_live_sync' );
+
+        if ( ! $product ) {
+            return false;
+        }
+
+        $fluentData = [
+            'first_name' => $data['first_name'],
+            'last_name'  => $data['last_name'],
+            'email'      => $data['admin_email'],
+        ];
+
+        # Sync to live crm
+        $sync = $product->subscribe_free( $fluentData );
     }
 
     /**
