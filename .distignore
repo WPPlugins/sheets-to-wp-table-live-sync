@@ -1,5 +1,6 @@
 assets/src
 .gitignore
+.github
 .distarchive
 appsero.json
 composer.json

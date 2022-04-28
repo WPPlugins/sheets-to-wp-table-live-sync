@@ -29,6 +29,8 @@ class Hooks {
         // add_option('deafaultNoticeInterval', (time() + 10 * 24 * 60 * 60));
 
         // Update the tab database on plugin update
-        new DbTables();
+        if ( class_exists( 'DbTables' ) ) {
+            new DbTables();
+        }
     }
 }

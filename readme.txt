@@ -4,7 +4,7 @@ Tags: google sheets, wordpress tables, data tables, gutenberg blocks, tables
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 5.4
-Stable tag: 2.12.5
+Stable tag: 2.12.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -185,7 +185,10 @@ For instant support please send us a message on our Facebook page or you also co
 
 == Changelog ==
 
-= 2.12.4 =
+= 2.12.6 =
+* Fixed: Error while updating plugins.
+
+= 2.12.5 =
 * Updated: FluentAPI
 * Updated: New data source for regular offers.
 
