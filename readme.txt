@@ -1,19 +1,21 @@
 === Sheets To WP Table Live Sync ===
 Contributors: wppool, azizultex, devdrarif, wpdarkmode
-Tags: google sheets, wordpress tables, data tables, gutenberg blocks, tables
+Tags: Google Sheets to WordPress, Google sheets, WordPress tables, data tables, gutenberg blocks, tables
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 5.4
-Stable tag: 2.12.7
+Stable tag: 2.12.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-
+Live sync Google Sheets data on WordPress table. Super fast, zero coding, and loads of customization options. The best WordPress table plugin to live sync from Google Sheets.
 
 === Description ===
 
+🔥 **Live sync Google Sheets data on WordPress table. Super fast, zero coding, and loads of customization options. The best WordPress table plugin to live sync from Google Sheets.** 🔥
 
-Google Sheets allows you to input data on your Google sheet and show the same data on WordPress as a table effortlessly. Once you update your Google sheet, it automatically updates on WordPress without touching anything. Google Sheets to WP Table is always live sync’d. After setting up, you do not have to edit your WordPress post/or your table to update the new data. You can just add a new row in Google Sheets and the plugin will automatically do the rest of the job.
+Google Sheets to WP Table Live Sync allows you to live sync Google Sheets data on WordPress as a table effortlessly. Once you update your Google sheet, it automatically updates on the WordPress table without changing anything. Google Sheets to WP Table is always live synced. With in-built shortcode support, you can add new tables on any page/post and **live-sync the data from connected Google Sheets**! No need of editing WordPress posts or tables from the WP dashboard. Edit on the spreadsheet and live sync from Google Sheets to WordPress table with ease.
+
 
 [youtube https://youtu.be/ucXSvuy5khQ]
 
@@ -29,13 +31,13 @@ Google Sheets allows you to input data on your Google sheet and show the same da
 * [How to Use Sheets To WP Table Live Sync Gutenberg block](https://youtu.be/OYPG_wWHnjc)
 
 
-Worried about how to display your Google Spreadsheet on the WordPress table? Well, your hustle ends today! Presenting Sheets to WP Table Live Sync - the easiest solution to showcase the spreadsheet data in your WordPress.
+Worried about how to display your Google Spreadsheet on the WordPress table? Well, your hustle ends today! Presenting Sheets to WP Table Live Sync - the easiest solution to showcase the spreadsheet data in your WordPress tables.
 
-Quick and effortless. Sheets to WP Table Live Sync plugin lets you organize and display all the Google Spreadsheet data on WordPress within just a few clicks! Keep your Google Spreadsheet data always synced with your  WordPress.
+**Quick and effortless**. Sheets to WP Table Live Sync plugin lets you organize and display all the Google Spreadsheet data on WordPress within just a few clicks! Keep your Google Spreadsheet data always synced with your  WordPress.
 
-The plugin supports sorting options, search bars, and swap options. Keep almost every kind of data safe and secure and manage them smoothly without any hassle. Sheet to WP Table Live Sync creates responsive data tables and makes powerful data administration. 
+The plugin supports sorting options, search bars, and swap options. Keep almost every kind of data safe and secure and manage them smoothly without any hassle. Sheet to WP Table Live Sync creates **responsive data tables** and makes powerful data administration. 
 
-Simple and easy. No coding knowledge required. It’s easy to install and will offer you the simplest settings to configure. With Sheets to Wp Table Live Sync, even a beginner can create a table on the backend by exporting data from any google sheet. 
+**Simple and easy**. **No coding knowledge is required**. It’s easy to install and will offer you the simplest settings to configure. With Sheets to Wp Table Live Sync, even a beginner can create a table on the backend by exporting data from any google sheet. 
 
 After you set up a table, a shortcode is generated automatically. All you need to place the shortcode anywhere you want on your website. Table data will be displayed in a Google spreadsheet format in your dashboard. It doesn’t matter what type of data you would like to include, Sheet to WP Table Sync has support for almost everything you can think of!
 
@@ -44,23 +46,23 @@ After you set up a table, a shortcode is generated automatically. All you need t
 === Free Features ===
 
 
-🎉 Amazing things that you can do with the plugin (absolutely FREE):
+🎉 **Amazing things that you can do with the plugin (absolutely FREE)**:
 
-1. **Live Data Synchronization:** This is easily the best feature of Sheet to WP Table Sync. The plugin will automatically synchronize all the data from your Google spreadsheet. Your website’s data table will be updated by exporting all your data from the table from your Google spreadsheet without manually editing WordPress posts at all.
+1. **Live Data Synchronization:** This is easily the best feature of Sheet to WP Table Sync. The plugin will automatically synchronize all the data from your Google spreadsheet. Your website’s data table will be updated by exporting all your data from the table from your Google spreadsheet without manually editing WordPress posts at all. Sending table data from Google Sheets to WordPress is now easy!
 
 2. **Shortcode Supported:** Place your data table more easily and effortlessly anywhere with the shortcode feature. A shortcode will be created with the table created. You can place the code anywhere you want on your page or posts. The table will appear according to your order.
 
 3. **Table Title:** Enable this to show the table title in the h3 tag above the table in your website front-end. Rename your tables as you want. You will get an option to turn it On or Off.
 
-4. **Data Fetching:** Create a table and fetch up to 50 row data from your targeted table in the free version. You can show more data in the pro version.
+4. **Data Fetching:** Create a table and fetch up to 50 rows of data from your targeted table in the free version. You can show more data in the Pro version.
 
-5. **Show Info block:** Show Showing X to Y of Z entries block below the table. With this feature, you will get the idea of the data sequence of your table at a glance. The plugin also has an On/Off button on the backend for this feature. 
+5. **Show Info block:** Show "Showing X to Y of Z" entries block below the table. With this feature, you will get an idea of the data sequence of your table at a glance. The plugin also has an On/Off button on the backend for this feature. 
 
 6. **Show X Entries:** This option appears on the top of your table. It counts your total entries on that page of your table. This feature also contains an On/Off button on the backend.
 
 7. **Swap Filters:** With this swap filtering feature you can swap the filtering positions from left to right or right to left. 
 
-8. **Swap Bottom Elements:** Swap elements from top to button or bottom to top with Sheets to WP Table Live Sync. Swap the places of Showing X to Y of Z entries with table pagination filter
+8. **Swap Bottom Elements:** Swap elements from top to button or bottom to top with Sheets to WP Table Live Sync. Swap the places of Showing X to Y of Z entries with a table pagination filter
 
 9. **Allow Sorting:** Sort all your elements with Sheets to WP Table Live Sync. It allows data sorting on your table in the exact order you need. You can turn off the feature if you want your data not sorted.
 
@@ -76,10 +78,8 @@ After you set up a table, a shortcode is generated automatically. All you need t
 
 
 
-=== Pro Features ===
+=== 💰Pro Features💰 ===
 
-
-💰 Pro features 💰
 
 🎉 **All Free Features**
 
@@ -87,7 +87,7 @@ After you set up a table, a shortcode is generated automatically. All you need t
 
 📥 **Export table:** Table exporting via ***CSV***, ***Excel***, ***PDF***, ***JSON***, ***Print***, ***Copy*** is easy on this plugin.
 
-🔄 **Unlimited Row Sync From Google sheet:** Fetch as many rows as you want to show it as WordPress table.
+🔄 **Unlimited Row Sync From Google Sheets:** Fetch as many rows as you want to show as WordPress tables. Syncing from Google Sheets to WordPress table is now easier than ever.
 
 🚧 **Elementor Widget Support:** Sheets to WP Table Live Sync supports Elementor widget. Organize your table data effortlessly than ever.
 
@@ -132,7 +132,6 @@ If you like Sheets To WP Table Live Sync, then consider checking out our other a
 🎥 **[Easy Video Reviews](https://wordpress.org/plugins/easy-video-reviews/)**  - Easy Video Reviews is the best and easiest video review plugin for WordPress. Your customers can record and send video testimonials right from their browser, and you can manage and showcase anywhere on your WordPress website.
 
 💬 **[Chat Widgets for Multi-vendor Marketplaces](https://wordpress.org/plugins/chat-widgets-for-multivendor-marketplaces/)**  - This chat widget plugin makes it very easy for you to connect with your potential customers via their favorite social media channels like Facebook, Messenger, WhatsApp, Viber, Telegram, Slack, TikTok, and more.
-
 
 
 ## Privacy Policy 
@@ -180,10 +179,13 @@ No. Sheets To WP Table Live Sync is a very user-friendly and simple plugin. Just
 We have a 14 days refund policy. Please email us at support@wppool.dev explaining why you would like to get a refund.
 
 = Whom do I contact for any kind of support? =
-For instant support please send us a message on our Facebook page or you also contact us through https://wppool.dev/contact/.
+For instant support please contact us through https://wppool.dev/contact/.
 
 
 == Changelog ==
+
+= 2.12.8 =
+* Minor bug fixes and enhancement
 
 = 2.12.7 =
 * Checked and fixed compatibility with WordPress 6.0
