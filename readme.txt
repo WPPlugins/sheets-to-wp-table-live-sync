@@ -4,7 +4,7 @@ Tags: Google Sheets to WordPress, Google sheets, WordPress tables, data tables, 
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 5.4
-Stable tag: 2.12.8
+Stable tag: 2.12.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Google Sheets to WP Table Live Sync allows you to live sync Google Sheets data o
 
 [youtube https://youtu.be/ucXSvuy5khQ]
 
- 🚀  [Get The PRO Version](https://go.wppool.dev/Dpv) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
+👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Dpv) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
 
 
 
@@ -41,7 +41,7 @@ The plugin supports sorting options, search bars, and swap options. Keep almost 
 
 After you set up a table, a shortcode is generated automatically. All you need to place the shortcode anywhere you want on your website. Table data will be displayed in a Google spreadsheet format in your dashboard. It doesn’t matter what type of data you would like to include, Sheet to WP Table Sync has support for almost everything you can think of!
 
-
+👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Dpv) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
 
 === Free Features ===
 
@@ -77,6 +77,7 @@ After you set up a table, a shortcode is generated automatically. All you need t
 14. **24/7 Support:** We have a dedicated and hardworking team. Get support anytime in any issues with Sheets to WP Table Live Sync. Our support team will be there always.
 
 
+👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Dpv) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
 
 === 💰Pro Features💰 ===
 
@@ -121,7 +122,7 @@ After you set up a table, a shortcode is generated automatically. All you need t
 
 
 
-🚀  [Get The PRO Version](https://go.wppool.dev/Sae) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
+👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Dpv) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
 
 
 === 🔥 More Awesome Plugins === 
@@ -183,6 +184,9 @@ For instant support please contact us through https://wppool.dev/contact/.
 
 
 == Changelog ==
+
+= 2.12.9 - 28 JUL 2022 =
+* Minor bug fixes and enhancement
 
 = 2.12.8 =
 * Minor bug fixes and enhancement
