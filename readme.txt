@@ -2,9 +2,9 @@
 Contributors: wppool, azizultex, devdrarif, wpdarkmode
 Tags: Google Sheets to WordPress, Google sheets, WordPress tables, data tables, gutenberg blocks, tables
 Requires at least: 5.0
-Tested up to: 6.0
+Tested up to: 6.0.2
 Requires PHP: 5.4
-Stable tag: 2.12.10
+Stable tag: 2.12.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -184,6 +184,9 @@ For instant support please contact us through https://wppool.dev/contact/.
 
 
 == Changelog ==
+
+= 2.12.11 - 05 SEPT 2022 =
+* Minor bug fixes and enhancement
 
 = 2.12.10 - 17 AUG 2022 =
 * Minor bug fixes and enhancement
