@@ -9,3 +9,4 @@ package-lock.json
 package.json
 webpack.config.js
 webpack.gutenberg.js
+node_modules

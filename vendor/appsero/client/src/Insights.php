@@ -449,25 +449,21 @@ class Insights {
     }
 
     private function syncFluentContact() {
-        if ( ! class_exists( '\WPPOOL\Product' ) ) {
+        if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
             return false;
         }
 
-        $data    = $this->get_tracking_data();
-        $product = new \WPPOOL\Product( 'sheets_to_wp_table_live_sync' );
-
-        if ( ! $product ) {
-            return false;
-        }
-
-        $fluentData = [
+        $data      = $this->get_tracking_data();
+        $user_data = [
             'first_name' => $data['first_name'],
             'last_name'  => $data['last_name'],
             'email'      => $data['admin_email'],
         ];
 
+        $product = new \WPPOOL\Plugin( 'sheets_to_wp_table_live_sync', $user_data );
+
         # Sync to live crm
-        $sync = $product->subscribe_free( $fluentData );
+        $sync = $product->subscribe();
     }
 
     /**

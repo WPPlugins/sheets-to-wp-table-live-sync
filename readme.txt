@@ -1,10 +1,10 @@
 === Sheets To WP Table Live Sync ===
-Contributors: wppool, azizultex, devdrarif, wpdarkmode
+Contributors: wppool, mahfuz01, azizultex, wpdarkmode
 Tags: Google Sheets to WordPress, Google sheets, WordPress tables, data tables, gutenberg blocks, tables
 Requires at least: 5.0
-Tested up to: 6.0.2
+Tested up to: 6.1
 Requires PHP: 5.4
-Stable tag: 2.12.12
+Stable tag: 2.12.13
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Live sync Google Sheets data on WordPress table. Super fast, zero coding, and lo
 
 🔥 **Live sync Google Sheets data on WordPress table. Super fast, zero coding, and loads of customization options. The best WordPress table plugin to live sync from Google Sheets.** 🔥
 
-Google Sheets to WP Table Live Sync allows you to live sync Google Sheets data on WordPress as a table effortlessly. Once you update your Google sheet, it automatically updates on the WordPress table without changing anything. Google Sheets to WP Table is always live synced. With in-built shortcode support, you can add new tables on any page/post and **live-sync the data from connected Google Sheets**! No need of editing WordPress posts or tables from the WP dashboard. Edit on the spreadsheet and live sync from Google Sheets to WordPress table with ease.
+Google Sheets to WP Table Live Sync allows you to live sync Google Sheets data on WordPress as a table effortlessly. Once you update your Google sheet, **it automatically updates on the WordPress** table without changing anything. Google Sheets to WP Table is always live synced. With in-built shortcode support, you can add new tables on any page/post and **live-sync the data from connected Google Sheets!** No need of editing WordPress posts or tables from the WP dashboard. Edit on the spreadsheet and live sync from Google Sheets to WordPress table with ease.
 
 
 [youtube https://youtu.be/ucXSvuy5khQ]
@@ -167,6 +167,9 @@ Go to the Display tab of the table settings block and disable the “Show Info b
 = Do the Sheets to WP Table Live Sync plugin have any impact on page loading? =
 Not at all! Sheets to WP Table Live Sync is a very robust and fast plugin. It won’t impact your page loading. But sometimes it may take some time to load the page if the Asynchronous Loading feature is not On & the Google Sheet data is too big.
 
+= “Plugin not working with a caching i.e Autoptimize plugin.” How to solve it? =
+This issue appears if you are excluding our plugin’s JS files from loading. Please uncheck the “Aggregate JS-files” option of Autoptimize to solve this issue.
+
 = Where can I find the tutorials about using the plugin? =
 Please visit our [Youtube playlist](https://youtube.com/playlist?list=PLd6WEu38CQSyY-1rzShSfsHn4ZVmiGNLP) where we put all the videos of how you can use the features of the plugin. Also, let us know if there is anything we can help you with.
 
@@ -184,6 +187,10 @@ For instant support please contact us through https://wppool.dev/contact/.
 
 
 == Changelog ==
+
+= 2.12.13 - 15 NOV 2022 =
+* ADDED: wppool sdk
+* Minor bug fixes and enhancement
 
 = 2.12.12 - 03 OCT 2022 =
 * Minor bug fixes and enhancement

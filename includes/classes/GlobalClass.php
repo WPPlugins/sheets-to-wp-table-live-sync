@@ -1355,7 +1355,7 @@ class GlobalClass {
                 'type'          => 'custom-type',
                 'default_text'  => 'Choose Style',
                 'show_tooltip'  => false,
-                'icon_url'      => GSWPTS_BASE_URL . 'Assets/Public/Icons/table_style.svg'
+                'icon_url'      => GSWPTS_BASE_URL . 'assets/public/icons/table_style.svg'
             ],
             'import_styles'        => [
                 'feature_title' => __('Import Sheet Styles', 'sheetstowptable'),
@@ -1685,42 +1685,42 @@ class GlobalClass {
     public function tableStylesArray(): array{
         $stylesArray = [
             'default-style' => [
-                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/tablestyle/default-style.png',
+                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/TableStyle/default-style.png',
                 'inputName' => 'tableStyle',
                 'isPro'     => false,
                 'isChecked' => $this->isProActive() ? false : true,
                 'label'     => 'Default Style'
             ],
             'style-1'       => [
-                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/tablestyle/style-2.png',
+                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/TableStyle/style-2.png',
                 'inputName' => 'tableStyle',
                 'isPro'     => true,
                 'isChecked' => false,
                 'label'     => 'Style 1'
             ],
             'style-2'       => [
-                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/tablestyle/style-3.png',
+                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/TableStyle/style-3.png',
                 'inputName' => 'tableStyle',
                 'isPro'     => true,
                 'isChecked' => false,
                 'label'     => 'Style 2'
             ],
             'style-3'       => [
-                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/tablestyle/style-4.png',
+                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/TableStyle/style-4.png',
                 'inputName' => 'tableStyle',
                 'isPro'     => true,
                 'isChecked' => false,
                 'label'     => 'Style 3'
             ],
             'style-4'       => [
-                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/tablestyle/style-1.png',
+                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/TableStyle/style-1.png',
                 'inputName' => 'tableStyle',
                 'isPro'     => true,
                 'isChecked' => false,
                 'label'     => 'Style 4'
             ],
             'style-5'       => [
-                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/tablestyle/style-5.png',
+                'imgUrl'    => GSWPTS_BASE_URL . 'assets/public/images/TableStyle/style-5.png',
                 'inputName' => 'tableStyle',
                 'isPro'     => true,
                 'isChecked' => false,
