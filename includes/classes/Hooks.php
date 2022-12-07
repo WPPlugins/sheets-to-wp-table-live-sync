@@ -6,7 +6,7 @@ use GSWPTS\Includes\Classes\DbTables;
 
 class Hooks {
     public function __construct() {
-        add_action('upgrader_process_complete', [$this, 'upgraderCallback'], 10, 2);
+        // add_action('upgrader_process_complete', [$this, 'upgraderCallback'], 10, 2);
     }
 
     /**

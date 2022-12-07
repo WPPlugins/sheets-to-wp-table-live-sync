@@ -2,6 +2,7 @@
 
 namespace GSWPTS\includes;
 
+use GSWPTS\includes\classes\DbTables;
 use GSWPTS\includes\classes\ClassSortcode;
 use GSWPTS\includes\classes\controller\AdminMenus;
 use GSWPTS\includes\classes\controller\AjaxHandler;
@@ -17,6 +18,27 @@ class PluginBase {
         $this->global_functions();
         $this->includes();
         $this->includesFunctions();
+
+        add_action( 'wp_initialize_site', [ $this, 'on_create_site' ] );
+        add_filter( 'wpmu_drop_tables', [ $this, 'on_delete_site' ] );
+    }
+
+    public function on_create_site($site) {
+        if ( is_plugin_active_for_network( 'sheets-to-wp-table-live-sync/sheets-to-wp-table-live-sync.php' ) ) {
+            $db = new DbTables();
+
+            switch_to_blog( (int) $site->blog_id );
+            $db->create_tables();
+            $db->create_tabs();
+            restore_current_blog();
+        }
+    }
+
+    public function on_delete_site( $tables ) {
+        global $wpdb;
+        $tables['gswpts_tables'] = $wpdb->prefix . 'gswpts_tables';
+        $tables['gswpts_tabs'] = $wpdb->prefix . 'gswpts_tabs';
+        return $tables;
     }
 
     public function global_functions() {
