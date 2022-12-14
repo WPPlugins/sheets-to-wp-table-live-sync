@@ -4,7 +4,7 @@ Tags: Google Sheets to WordPress, Google sheets, WordPress tables, data tables, 
 Requires at least: 5.0
 Tested up to: 6.1
 Requires PHP: 5.4
-Stable tag: 2.12.14
+Stable tag: 2.12.15
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,8 @@ After you set up a table, a shortcode is generated automatically. All you need t
 13. **Gutenberg Block:** Sheets to WP Table Live Sync also supports Gutenberg blocks. You’ll be able to manage your tables with the Gutenberg block anytime, every time.
 
 14. **24/7 Support:** We have a dedicated and hardworking team. Get support anytime in any issues with Sheets to WP Table Live Sync. Our support team will be there always.
+
+15. **Multisite Support:** With Google Sheets to WordPress Table Multisite support, share table sync features across your multisite network.
 
 
 👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Dpv) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
@@ -167,6 +169,9 @@ Go to the Display tab of the table settings block and disable the “Show Info b
 = Do the Sheets to WP Table Live Sync plugin have any impact on page loading? =
 Not at all! Sheets to WP Table Live Sync is a very robust and fast plugin. It won’t impact your page loading. But sometimes it may take some time to load the page if the Asynchronous Loading feature is not On & the Google Sheet data is too big.
 
+= Will this work on WordPress Multisite? =
+Yes, Sheets to WP Table Live Sync supports WordPress Multisite. You can operate the plugin on all websites in the Multisite network with a single installation.
+
 = “Plugin not working with a caching i.e Autoptimize plugin.” How to solve it? =
 This issue appears if you are excluding our plugin’s JS files from loading. Please uncheck the “Aggregate JS-files” option of Autoptimize to solve this issue.
 
@@ -187,6 +192,10 @@ For instant support please contact us through https://wppool.dev/contact/.
 
 
 == Changelog ==
+
+= 2.12.15 - 14 DEC 2022 =
+* FIXED: appsero security issue.
+* Minor bug fixes and enhancement
 
 = 2.12.14 - 07 DEC 2022 =
 * ADDED: Multisite support

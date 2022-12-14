@@ -750,6 +750,9 @@ class Insights {
      * @return void
      */
     public function uninstall_reason_submission() {
+        if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'wd_uninstall_reason_nonce_action' ) ) {
+            wp_send_json_error();
+        }
 
         if (!isset($_POST['reason_id'])) {
             wp_send_json_error();
@@ -800,6 +803,14 @@ class Insights {
                 </li>
                 <?php }?>
             </ul>
+
+            <input
+                type="hidden"
+                name="uninstall-reason-nonce_wp_nonce"
+                id="uninstall-reason-nonce_wp_nonce"
+                value="<?php echo wp_create_nonce( 'wd_uninstall_reason_nonce_action' ); ?>"
+            />
+
             <?php if ($custom_reasons && is_array($custom_reasons)): ?>
             <ul class="wd-de-reasons wd-de-others-reasons">
                 <?php foreach ($custom_reasons as $reason) {?>
@@ -816,12 +827,12 @@ class Insights {
             <div class="wd-dr-modal-reason-input"><textarea></textarea></div>
             <p class="wd-dr-modal-reasons-bottom">
                 <?php
-echo sprintf(
-            $this->client->__trans('We share your data with <a href="%1$s" target="_blank">Appsero</a> to troubleshoot problems &amp; make product improvements. <a href="%2$s" target="_blank">Learn more</a> about how Appsero handles your data.'),
-            esc_url('https://appsero.com/'),
-            esc_url('https://appsero.com/privacy-policy')
-        );
-        ?>
+                    echo sprintf(
+                        $this->client->__trans('We share your data with <a href="%1$s" target="_blank">Appsero</a> to troubleshoot problems &amp; make product improvements. <a href="%2$s" target="_blank">Learn more</a> about how Appsero handles your data.'),
+                        esc_url('https://appsero.com/'),
+                        esc_url('https://appsero.com/privacy-policy')
+                    );
+                ?>
             </p>
         </div>
 
@@ -895,6 +906,7 @@ echo sprintf(
 
             var $radio = $('input[type="radio"]:checked', modal);
             var $input = $('.wd-dr-modal-reason-input textarea');
+            var $nonce = $( '#uninstall-reason-nonce_wp_nonce' ).val();
 
             $.ajax({
                 url: ajaxurl,
@@ -902,7 +914,8 @@ echo sprintf(
                 data: {
                     action: '<?php echo $this->client->slug; ?>_submit-uninstall-reason',
                     reason_id: (0 === $radio.length) ? 'none' : $radio.val(),
-                    reason_info: (0 !== $input.length) ? $input.val().trim() : ''
+                    reason_info: (0 !== $input.length) ? $input.val().trim() : '',
+                    nonce: $nonce
                 },
                 beforeSend: function() {
                     button.addClass('disabled');
