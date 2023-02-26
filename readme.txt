@@ -1,10 +1,10 @@
 === Sheets To WP Table Live Sync ===
 Contributors: wppool, mahfuz01, azizultex, wpdarkmode
-Tags: Google Sheets to WordPress, Google sheets, WordPress tables, data tables, gutenberg blocks, tables
+Tags: Google Sheets to WordPress, Google sheets, WordPress table, data table, gutenberg block, table
 Requires at least: 5.0
 Tested up to: 6.1
 Requires PHP: 5.4
-Stable tag: 2.12.15
+Stable tag: 2.13.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,14 +12,12 @@ Live sync Google Sheets data on WordPress table. Super fast, zero coding, and lo
 
 === Description ===
 
-🔥 **Live sync Google Sheets data on WordPress table. Super fast, zero coding, and loads of customization options. The best WordPress table plugin to live sync from Google Sheets.** 🔥
-
 Google Sheets to WP Table Live Sync allows you to live sync Google Sheets data on WordPress as a table effortlessly. Once you update your Google sheet, **it automatically updates on the WordPress** table without changing anything. Google Sheets to WP Table is always live synced. With in-built shortcode support, you can add new tables on any page/post and **live-sync the data from connected Google Sheets!** No need of editing WordPress posts or tables from the WP dashboard. Edit on the spreadsheet and live sync from Google Sheets to WordPress table with ease.
 
 
 [youtube https://youtu.be/ucXSvuy5khQ]
 
-👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Dpv) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
+👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Hat0)
 
 
 
@@ -41,7 +39,7 @@ The plugin supports sorting options, search bars, and swap options. Keep almost 
 
 After you set up a table, a shortcode is generated automatically. All you need to place the shortcode anywhere you want on your website. Table data will be displayed in a Google spreadsheet format in your dashboard. It doesn’t matter what type of data you would like to include, Sheet to WP Table Sync has support for almost everything you can think of!
 
-👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Dpv) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
+👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Hat0)
 
 === Free Features ===
 
@@ -79,7 +77,7 @@ After you set up a table, a shortcode is generated automatically. All you need t
 15. **Multisite Support:** With Google Sheets to WordPress Table Multisite support, share table sync features across your multisite network.
 
 
-👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Dpv) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
+👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Hat0)
 
 === 💰Pro Features💰 ===
 
@@ -90,23 +88,21 @@ After you set up a table, a shortcode is generated automatically. All you need t
 
 📥 **Export table:** Table exporting via ***CSV***, ***Excel***, ***PDF***, ***JSON***, ***Print***, ***Copy*** is easy on this plugin.
 
-🔄 **Unlimited Row Sync From Google Sheets:** Fetch as many rows as you want to show as WordPress tables. Syncing from Google Sheets to WordPress table is now easier than ever.
+🔄 **Unlimited Row Sync From Google Sheets:** Fetch as many rows as you want to show as WordPress tables. Syncing from Google Sheets to WordPress tables is now easier than ever.
 
 🚧 **Elementor Widget Support:** Sheets to WP Table Live Sync supports Elementor widget. Organize your table data effortlessly than ever.
 
-🖱️ **Vertical Scroll/Sticky Header:** This feature allows you to scroll vertically in the table. Activating this feature will allow the table to behave as sticky header.
+🖱️ **Vertical Scroll/Sticky Header:** This feature allows you to scroll vertically in the table. Activating this feature will allow the table to behave as a sticky header.
 
 📦 **Format Table Cell:** Format the table cell as like google sheet cell formatting. Format your cell as Wrap OR Expanded style.
 
-💽 **Table/Data Caching:** Enabling this feature would cache the Google sheet data & therefore the table will load faster than before. Also it will load the updated data when there is a change in your Google sheet.
+🔗 **Link Support:** Enable this feature to import URLs/Links from Google Sheets. All the URLs/Links will be shown as links in the table instead of text. You can change the link behavior of how to redirect your user when they click on those links.
 
-🔗 **Link Support:** Enable this feature to import URL/Links from google sheet. All the URL's/Links will be shown as link in table instead of text. You can change the link behavior of how to redirect your user when they click on those links.
-
-🎨 **Table Styles:** Pre-built amazing table styles. Each individual styles is different from one another. You can select your most liked table styles with just 1 click.
+🎨 **Table Styles:** Pre-built amazing table styles. Each individual style is different from one another. You can select your most liked table styles with just 1 click.
 
 ✔️ **Multiple Spreadsheet Tab:** Enabling this feature will allow user/admin to choose & save multiple Google sheet tabs from a single Google spreadsheet.
 
-🖌️ **Custom CSS:** Write your own custom CSS to design the table or the page itself. Your custom written CSS will be applied to front-end of the website.
+🖌️ **Custom CSS:** Write your own custom CSS to design the table or the page itself. Your custom-written CSS will be applied to the front end of the website.
 
 🤚 **Horizontal Dragging:** User will be able to drag the table horizontally. This will improve the reading experience of the table for the user's.
 
@@ -120,21 +116,31 @@ After you set up a table, a shortcode is generated automatically. All you need t
 
 🖼️ **Image Support:** Load image from any url that contains image. Just add the image url in your sheet and it will load that image in your website. 
 
-📑 **Tab Management:** Manage your all the tables in 1 place as a tab. This feature enables you to effectively manage your data from multiple sheet.
+📑 **Tab Management:** Manage your all the tables in 1 place as a tab. This feature enables you to effectively manage your data from multiple sheets.
 
 
 
-👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Dpv) | 👩🏼‍💻 [Get Support](https://wppool.dev/sheets-to-wp-table-live-sync/)
+👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Hat0)
 
+=== Installation ===
+1. Navigate to WordPress Dashboard > Plugins > Add New and search for "Sheets to WP Table Live Sync". Install and activate the plugin. 
+2. From the Plugin dashboard link your publicly available Google spreadsheet and create a table. Customize the table styles as you wish.
+3. Copy the table shortcode and paste it on any page or post. That's it!
+
+You can also follow this tutorial:
+
+[youtube https://youtu.be/BW3urHKzNP0]
 
 === 🔥 More Awesome Plugins === 
 If you like Sheets To WP Table Live Sync, then consider checking out our other awesome projects:
 
 🌓 **[WP Dark Mode](https://wordpress.org/plugins/wp-dark-mode/)**  - Use WP Dark Mode plugin to create a stunning dark version for your WordPress website. WP Dark Mode works automatically without going into any complicated settings.
 
+🔄 **[Stock Sync with Google Sheet for WooCommerce](https://wordpress.org/plugins/stock-sync-with-google-sheet-for-woocommerce/)**  - Auto-sync WooCommerce products from Google Sheets. An easy, powerful and simple inventory management system to handle your WooCommerce products.
+
 🎥 **[Easy Video Reviews](https://wordpress.org/plugins/easy-video-reviews/)**  - Easy Video Reviews is the best and easiest video review plugin for WordPress. Your customers can record and send video testimonials right from their browser, and you can manage and showcase anywhere on your WordPress website.
 
-💬 **[Chat Widgets for Multi-vendor Marketplaces](https://wordpress.org/plugins/chat-widgets-for-multivendor-marketplaces/)**  - This chat widget plugin makes it very easy for you to connect with your potential customers via their favorite social media channels like Facebook, Messenger, WhatsApp, Viber, Telegram, Slack, TikTok, and more.
+📽️ **[Webinar & Video Conference with Jitsi Meet](https://wordpress.org/plugins/webinar-and-video-conference-with-jitsi-meet/)**  - Experience the best WordPress video conference plugin and live video chat solution. Get shortcode support with WooCommerce and BuddyPress integration.
 
 
 ## Privacy Policy 
@@ -169,9 +175,6 @@ Go to the Display tab of the table settings block and disable the “Show Info b
 = Do the Sheets to WP Table Live Sync plugin have any impact on page loading? =
 Not at all! Sheets to WP Table Live Sync is a very robust and fast plugin. It won’t impact your page loading. But sometimes it may take some time to load the page if the Asynchronous Loading feature is not On & the Google Sheet data is too big.
 
-= Will this work on WordPress Multisite? =
-Yes, Sheets to WP Table Live Sync supports WordPress Multisite. You can operate the plugin on all websites in the Multisite network with a single installation.
-
 = “Plugin not working with a caching i.e Autoptimize plugin.” How to solve it? =
 This issue appears if you are excluding our plugin’s JS files from loading. Please uncheck the “Aggregate JS-files” option of Autoptimize to solve this issue.
 
@@ -184,14 +187,12 @@ Yes, We have tested this plugin in all modern browsers (Safari, Chrome, Firefox,
 = Do I need to know any programming language for using this plugin? =
 No. Sheets To WP Table Live Sync is a very user-friendly and simple plugin. Just download and use it accordingly.
 
-= I want a refund for my purchase of the plugin. What is the procedure? =
-We have a 14 days refund policy. Please email us at support@wppool.dev explaining why you would like to get a refund.
-
-= Whom do I contact for any kind of support? =
-For instant support please contact us through https://wppool.dev/contact/.
-
 
 == Changelog ==
+
+= 2.13.0 - 22 FEB 2023 =
+* ADDED: Code refactoring
+* FIXED: Minor bug fixes and performance enhancement
 
 = 2.12.15 - 14 DEC 2022 =
 * FIXED: appsero security issue.

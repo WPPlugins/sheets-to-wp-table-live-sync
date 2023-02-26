@@ -1,83 +1,67 @@
 <?php
+/**
+ * Responsible for managing uninstall operations.
+ *
+ * @since 2.12.15
+ * @package SWPTLS
+ */
 
-defined('WP_UNINSTALL_PLUGIN') || wp_die(__('You can\'t access this page', 'sheetstowptable'));
+// if direct access than exit the file.
+defined( 'ABSPATH' ) || exit;
 
-class SheetsToWPTableLiveSyncUninstall {
-    public function __construct() {
-        $all_sql = $this->all_delete_sql();
-        if (!empty($all_sql)) {
-            foreach ($all_sql as $sql) {
-                $this->delete_tables($sql);
-            }
-        }
-        $this->unregister_options();
-    }
+if ( ! class_exists( 'SheetsToWPTableLiveSyncUninstall' ) ) {
 
-    /**
-     * @return mixed
-     */
-    public function all_delete_sql() {
-        $sql = [];
-        $db_tables = $this->db_tables();
-        if (!empty($db_tables)) {
-            foreach ($db_tables as $table) {
-                $single_sql = "DROP TABLE IF EXISTS `{$table}`";
-                array_push($sql, $single_sql);
-            }
-            return $sql;
-        }
-    }
+	/**
+	 * Registering plugin uninstall events.
+	 *
+	 * @since 2.12.15
+	 */
+	class SheetsToWPTableLiveSyncUninstall {
 
-    /**
-     * @return mixed
-     */
-    public function db_connection() {
-        $connection = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
-        return $connection;
-    }
+		/**
+		 * Class constructor.
+		 *
+		 * @since 2.12.15
+		 */
+		public function __construct() {
+			$this->delete_tables();
+			$this->delete_options();
+		}
 
-    /**
-     * @return mixed
-     */
-    public function db_tables() {
-        global $wpdb;
-        $tables = [
-            $wpdb->prefix . 'gswpts_tables',
-            $wpdb->prefix . 'gswpts_tabs'
-        ];
-        return $tables;
-    }
+		/**
+		 * Delete database tables.
+		 *
+		 * @return mixed
+		 */
+		public function delete_tables() {
+			global $wpdb;
 
-    /**
-     * @param $sql
-     */
-    public function delete_tables($sql) {
-        $connection = $this->db_connection();
-        if ($connection) {
-            $connection->query($sql);
-        }
-    }
+			$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}gswpts_tables" );
+			$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}gswpts_tabs" );
+		}
 
-    public function unregister_options() {
-        $savedOptions = [
-            'gswptsActivationTime',
-            'gswptsReviewNotice',
-            'deafaultNoticeInterval',
-            'gswptsAffiliateNotice',
-            'deafaultAffiliateInterval',
-            'asynchronous_loading',
-            'custom_css',
-            'css_code_value'
-        ];
+		/**
+		 * Delete options.
+		 *
+		 * @since 2.12.15
+		 */
+		public function delete_options() {
+			$savedOptions = [
+				'gswptsActivationTime',
+				'gswptsReviewNotice',
+				'deafaultNoticeInterval',
+				'gswptsAffiliateNotice',
+				'deafaultAffiliateInterval',
+				'asynchronous_loading',
+				'custom_css',
+				'css_code_value'
+			];
 
-        foreach ($savedOptions as $option) {
-            delete_option($option);
-        }
-    }
+			foreach ( $savedOptions as $option ) {
+				delete_option( $option );
+			}
+		}
+	}
+
+	new SheetsToWPTableLiveSyncUninstall();
 }
-
-if (!class_exists('SheetsToWPTableLiveSyncUninstall')) {
-    return;
-}
-
-new SheetsToWPTableLiveSyncUninstall();
