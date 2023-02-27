@@ -27,6 +27,7 @@ class Assets {
 	public function __construct() {
 		add_action( 'admin_enqueue_scripts', [ $this, 'backendFiles' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'frontendFiles' ] );
+
 		add_action( 'enqueue_block_editor_assets', [ $this, 'gutenbergFiles' ] );
 	}
 
