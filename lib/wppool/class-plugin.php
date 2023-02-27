@@ -1,5 +1,4 @@
 <?php
-
 /**
  * WPPOOL Plugin Class
  * Handles all the WPPOOL Plugin related functionalities, promotions, etc.
@@ -9,7 +8,7 @@
  * @version 2.0.0
  * @package WPPOOL_PLUGIN
  */
-// Namespace.
+
 namespace WPPOOL;
 
 // Exit if accessed directly.
@@ -277,11 +276,7 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		 *
 		 * @return void
 		 */
-		public static function init_hooks() {
-
-			// Overwrite the local check for Appsero.
-			add_filter( 'appsero_is_local', '__return_false' );
-
+		public static function init_plugin_sdk() {
 			$instance = new self();
 
 			add_action( 'admin_enqueue_scripts', [ $instance, 'enqueue_scripts' ] );
@@ -333,27 +328,27 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 												<!-- countdown  -->
 												<div class="_wppool-popup-countdown" style="display: none">
 													<span class="_wppool-popup-countdown-text">
-													<?php echo esc_html__( 'Deal Ends In', 'wppool-plugin' ); ?>
+													<?php echo esc_html__( 'Deal Ends In', 'wp-dark-mode' ); ?>
 													</span>
 													<div class="_wppool-popup-countdown-time">
 														<div>
 															<span data-counter="days">00</span>
-															<span><?php echo esc_html__( 'Days', 'wppool-plugin' ); ?></span>
+															<span><?php echo esc_html__( 'Days', 'wp-dark-mode' ); ?></span>
 														</div>
 														<span>:</span>
 														<div>
 															<span data-counter="hours">00</span>
-															<span><?php echo esc_html__( 'Hours', 'wppool-plugin' ); ?></span>
+															<span><?php echo esc_html__( 'Hours', 'wp-dark-mode' ); ?></span>
 														</div>
 														<span>:</span>
 														<div>
 															<span data-counter="minutes">00</span>
-															<span><?php echo esc_html__( 'Minutes', 'wppool-plugin' ); ?></span>
+															<span><?php echo esc_html__( 'Minutes', 'wp-dark-mode' ); ?></span>
 														</div>
 														<span>:</span>
 														<div>
 															<span data-counter="seconds">00</span>
-															<span><?php echo esc_html__( 'Seconds', 'wppool-plugin' ); ?></span>
+															<span><?php echo esc_html__( 'Seconds', 'wp-dark-mode' ); ?></span>
 														</div>
 													</div>
 												</div>
@@ -363,7 +358,7 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 												<?php
 												echo esc_html__(
 													'Upgrade to Pro',
-													'wppool-plugin'
+													'wp-dark-mode'
 												);
 												?>
 												</a>
@@ -1241,7 +1236,7 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		 * Init Plugin
 		 *
 		 * @param string $plugin_id The plugin id.
-		 * @return void
+		 * @return self
 		 */
 		public static function init( $plugin_id = 'wp_dark_mode' ) {
 			$instance = new self( $plugin_id );
@@ -1251,6 +1246,8 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 
 			// Trigger appsero.
 			$instance->appsero();
+
+			return $instance;
 		}
 
 		/**
@@ -1266,18 +1263,19 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		}
 	}
 
-	// Instantiate the class after plugins loaded.
-	add_action( 'plugins_loaded', [ '\WPPOOL\Plugin', 'init_hooks' ] );
+	// Bypass Appsero Local.
+	add_filter( 'appsero_is_local', '__return_false' );
 
-	if ( ! function_exists( 'wppool_plugin' ) ) {
-		/**
-		 * Returns the main instance of WPPOOL\Plugin.
-		 *
-		 * @param string $plugin_id The plugin id.
-		 * @return \WPPOOL\Plugin
-		 */
-		function wppool_plugin( $plugin_id = 'wp_dark_mode' ) {
-			return new \WPPOOL\Plugin( $plugin_id );
-		}
+	// Instantiate the class after plugins loaded.
+	add_action( 'plugins_loaded', [ '\WPPOOL\Plugin', 'init_plugin_sdk' ] );
+
+	/**
+	 * Init Plugin
+	 *
+	 * @param string $plugin_id The plugin id.
+	 * @return object
+	 */
+	function wppool_plugin_init( $plugin_id = 'wp_dark_mode' ) {
+		return \WPPOOL\Plugin::init( $plugin_id );
 	}
 }
