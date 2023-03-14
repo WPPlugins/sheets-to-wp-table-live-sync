@@ -46,7 +46,8 @@ final class Database {
 		$table  = $wpdb->prefix . 'gswpts_tables';
 		$format = [ '%s', '%s', '%s', '%s', '%s' ];
 
-		return $wpdb->insert( $table, $data, $format );
+		$wpdb->insert( $table, $data, $format );
+		return $wpdb->insert_id;
 	}
 
 	/**

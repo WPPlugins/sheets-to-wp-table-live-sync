@@ -153,7 +153,11 @@ class Helpers {
 	public function get_csv_data( string $url, string $sheet_id, int $gid ) {
 		$url      = $this->prepare_export_url( $sheet_id, $gid );
 		$response = wp_remote_get( $url );
-		$headers  = $response['headers'];
+		if ( is_wp_error( $response ) ) {
+			return new WP_Error( 'private_sheet', __( 'You are offline.', 'sheetstowptable' ) );
+		}
+
+		$headers = $response['headers'];
 
 		if ( isset( $headers['X-Frame-Options'] ) && 'DENY' === $headers['X-Frame-Options'] ) {
 			return new WP_Error( 'private_sheet', __( 'Sheet is not public or shared', 'sheetstowptable' ) );
@@ -163,33 +167,23 @@ class Helpers {
 	}
 
 	/**
-	 * Retrieves table data.
-	 *
-	 * @param  string  $response The retrieved string data from the sheet.
-	 * @param  array   $settings The table settings.
-	 * @param  boolean $ajax The return type.
-	 * @return HTML
-	 */
-	public function get_table_html( string $response, array $settings, bool $ajax ) {
-		if ( $ajax && $response ) {
-			$with_style    = wp_validate_boolean( $settings['importStyles'] ?? false );
-			$hidden_values = [
-				'hiddenRows'  => isset( $settings['hide_rows'] ) ? $settings['hide_rows'] : [],
-				'hiddenCells' => isset( $settings['hide_cell'] ) ? $settings['hide_cell'] : [],
-			];
-
-			return $this->generate_html( $response, $with_style, $hidden_values );
-		}
-	}
-
-	/**
 	 * Generate the table.
 	 *
-	 * @param  string $response The retrieved sheet string data.
+	 * @param string $response   The retrieved sheet string data.
+	 * @param array  $settings   The table settings.
+	 * @param string $name       The table name.
+	 * @param bool   $from_block The request context.
+	 *
 	 * @return array
 	 */
-	public function generate_html( $response ) {
-		$table = '<table id="create_tables" class="ui celled display table gswpts_tables" style="width:100%">';
+	public function generate_html( $response, $settings, $name, $from_block ) {
+		$table = '';
+
+		if ( ( isset( $settings['table_title'] ) ? wp_validate_boolean( $settings['table_title'] ) : false ) && ! $from_block ) {
+			$table .= sprintf( '<h3 class="swptls-table-title">%s</h3>', $name );
+		}
+
+		$table .= '<table id="create_tables" class="ui celled display table gswpts_tables" style="width:100%">';
 		$tbody = str_getcsv( $response, "\n" );
 		$head  = array_shift( $tbody );
 		$thead = str_getcsv( $head, ',' );

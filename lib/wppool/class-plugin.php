@@ -9,21 +9,19 @@
  * @package WPPOOL_PLUGIN
  */
 
-namespace WPPOOL;
-
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit();
 
 /**
  * Plugin Class
  */
-if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
+if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 	/**
 	 * Handles all the WPPOOL Plugin related functionalities, promotions, etc.
 	 *
 	 * @version 2.0.0
 	 */
-	final class Plugin {
+	final class WPPOOL_Plugin {
 		/**
 		 * Contains instance of Plugin.
 		 *
@@ -51,14 +49,14 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		 *
 		 * @var string
 		 */
-		protected const SDK_VERSION = '3.1.0';
+		public $sdk_version = '3.1.0';
 
 		/**
 		 * Contains all public plugins from WPPOOL.
 		 *
 		 * @var array
 		 */
-		protected const PLUGINS = [
+		public $plugins = [
 			'wp_markdown_editor'                           => [
 				'list_id'     => 19,
 				'button_link' => 'https://go.wppool.dev/wme',
@@ -138,6 +136,12 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 				'button_link' => 'https://go.wppool.dev/easycloudflare',
 				'button_text' => 'Get Premium',
 			],
+			'order_sync_with_google_sheet_for_woocommerce' => [
+				'list_id'     => 65,
+				'button_link' => 'https://go.wppool.dev/8aCD',
+				'button_text' => 'Get Premium',
+				'color'       => '#9A67FB',
+			],
 		];
 
 		/**
@@ -145,7 +149,7 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		 *
 		 * @var array
 		 */
-		protected const TAGS = [
+		public $tags = [
 			'free'      => 11,
 			'paid'      => 12,
 			'pro'       => 13,
@@ -157,14 +161,14 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		 *
 		 * @var string
 		 */
-		protected const CRM_ENDPOINT = 'https://fluent.wppool.dev/wp-json/contact/sync';
+		public $crm_endpoint = 'https://fluent.wppool.dev/wp-json/contact/sync';
 
 		/**
 		 * Contains CRM access token. This is used to authenticate the request.
 		 *
 		 * @var string
 		 */
-		protected const CRM_ACCESS_TOKEN = '66E6D9A59A5A948B';
+		public $crm_access_token = '66E6D9A59A5A948B';
 
 		/**
 		 * Contains plugin id.
@@ -172,14 +176,14 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		 * @var string
 		 * @example wp_dark_mode
 		 */
-		protected $plugin_id = 'wp_dark_mode';
+		public $plugin_id = 'wp_dark_mode';
 
 		/**
 		 * Temporarily stores user data. Like email, name, etc. Later it will be sent to CRM.
 		 *
 		 * @var array
 		 */
-		protected $user_data = [];
+		public $user_data = [];
 
 		/**
 		 * Returns the plugin list. This is used to get the plugin name, list id, etc.
@@ -187,7 +191,7 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		 * @return array
 		 */
 		public function get_plugins() {
-			return apply_filters( 'wppool_plugins', self::PLUGINS );
+			return apply_filters( 'wppool_plugins', $this->plugins );
 		}
 
 		/**
@@ -219,7 +223,7 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		public function get_tags() {
 			return apply_filters(
 				'wppool_tags',
-				array_merge( self::TAGS, $this->custom_tags )
+				array_merge( $this->tags, $this->custom_tags )
 			);
 		}
 		/**
@@ -302,7 +306,7 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		public function get_default_background_image_url() {
 			$image_url = file_exists( __DIR__ . '/background-image.png' )
 				? plugin_dir_url( __FILE__ ) . '/background-image.png'
-				: 'https://raw.githubusercontent.com/imjafran/sample-images/master/wp-dark-mode.png';
+				: 'https://raw.githubusercontent.com/imjafran/sample-images/master/stock-sync-with-google-sheet-for-woocommerce.png';
 			return apply_filters( 'wppool_popup_image', $image_url );
 		}
 
@@ -328,27 +332,27 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 												<!-- countdown  -->
 												<div class="_wppool-popup-countdown" style="display: none">
 													<span class="_wppool-popup-countdown-text">
-													<?php echo esc_html__( 'Deal Ends In', 'wp-dark-mode' ); ?>
+													<?php echo esc_html__( 'Deal Ends In', 'stock-sync-with-google-sheet-for-woocommerce' ); ?>
 													</span>
 													<div class="_wppool-popup-countdown-time">
 														<div>
-															<span data-counter="days">00</span>
-															<span><?php echo esc_html__( 'Days', 'wp-dark-mode' ); ?></span>
+															<span data-counter="days"><?php echo esc_html__( '00', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
+															<span><?php echo esc_html__( 'Days', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
 														</div>
 														<span>:</span>
 														<div>
-															<span data-counter="hours">00</span>
-															<span><?php echo esc_html__( 'Hours', 'wp-dark-mode' ); ?></span>
+															<span data-counter="hours"><?php echo esc_html__( '00', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
+															<span><?php echo esc_html__( 'Hours', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
 														</div>
 														<span>:</span>
 														<div>
-															<span data-counter="minutes">00</span>
-															<span><?php echo esc_html__( 'Minutes', 'wp-dark-mode' ); ?></span>
+															<span data-counter="minutes"><?php echo esc_html__( '00', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
+															<span><?php echo esc_html__( 'Minutes', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
 														</div>
 														<span>:</span>
 														<div>
-															<span data-counter="seconds">00</span>
-															<span><?php echo esc_html__( 'Seconds', 'wp-dark-mode' ); ?></span>
+															<span data-counter="seconds"><?php echo esc_html__( '00', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
+															<span><?php echo esc_html__( 'Seconds', 'stock-sync-with-google-sheet-for-woocommerce' ); ?></span>
 														</div>
 													</div>
 												</div>
@@ -358,7 +362,7 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 												<?php
 												echo esc_html__(
 													'Upgrade to Pro',
-													'wp-dark-mode'
+													'stock-sync-with-google-sheet-for-woocommerce'
 												);
 												?>
 												</a>
@@ -784,7 +788,7 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		
 			._wppool-popup * {
 				all: initial;
-				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+				font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Oxygen, Ubuntu, Cantarell, \'Open Sans\', \'Helvetica Neue\', sans-serif;
 			}
 		
 			._wppool-popup {
@@ -967,13 +971,13 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 				width: 100%;
 			}
 
-			/* responsive  */
 			@media (max-width: 576px) {
 				._wppool-popup-countdown {
 					transform: scale(.99);
 				}
 			}';
-			return apply_filters( 'wppool_inline_styles', esc_html( $css ) );
+
+			return apply_filters( 'wppool_inline_styles', $css );
 		}
 
 		/**
@@ -1150,13 +1154,16 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 				throw new \Exception( 'Email is not valid' );
 			}
 
-			$data     = isset( $data ) && $data ? $data : $this->user_data;
-			$response = wp_remote_post( self::CRM_ENDPOINT, [
+			$data = isset( $data ) && $data ? $data : $this->user_data;
+
+			$payload = [
 				'headers' => [
-					'Authorization' => 'Bearer ' . self::CRM_ACCESS_TOKEN,
+					'Authorization' => 'Bearer ' . $this->crm_access_token,
 				],
 				'body'    => $data,
-			] );
+			];
+
+			$response = wp_remote_post( $this->crm_endpoint, $payload );
 
 			if ( is_wp_error( $response ) ) {
 				throw new \Exception( $response->get_error_message() );
@@ -1176,7 +1183,7 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 		 */
 		public function subscribe( $tag = 'free' ) {
 			$data = array_merge( $this->user_data, [
-				'tags'  => $this->get_tag_id( $tag ),
+				'tags'  => [ $this->get_tag_id( $tag ) ],
 				'lists' => $this->get_list_id(),
 			] );
 
@@ -1267,15 +1274,15 @@ if ( ! class_exists( '\WPPOOL\Plugin' ) ) {
 	add_filter( 'appsero_is_local', '__return_false' );
 
 	// Instantiate the class after plugins loaded.
-	add_action( 'plugins_loaded', [ '\WPPOOL\Plugin', 'init_plugin_sdk' ] );
+	add_action( 'plugins_loaded', [ '\WPPOOL_Plugin', 'init_plugin_sdk' ] );
 
 	/**
-	 * Init Plugin
+	 * If WPPOOL_Plugin function does not exists.
 	 *
 	 * @param string $plugin_id The plugin id.
-	 * @return object
+	 * @return void
 	 */
 	function wppool_plugin_init( $plugin_id = 'wp_dark_mode' ) {
-		return \WPPOOL\Plugin::init( $plugin_id );
+		\WPPOOL_Plugin::init( $plugin_id );
 	}
 }

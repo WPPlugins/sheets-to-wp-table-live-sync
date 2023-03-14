@@ -11,7 +11,7 @@ namespace SWPTLS {
 	// If direct access than exit the file.
 	defined( 'ABSPATH' ) || exit;
 
-	use function \WPPOOL\wppool_plugin_init;
+	use \WPPOOL_Plugin;
 
 	/**
 	 * Represents as plugin base file.

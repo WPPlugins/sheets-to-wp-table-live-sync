@@ -25,11 +25,7 @@ class Shortcode {
 	 * @since 2.12.15
 	 */
 	public function __construct() {
-		if ( get_option( 'asynchronous_loading' ) === 'on' ) {
-			add_shortcode( 'gswpts_table', [ $this, 'swptls_shortcodes_asynchronous' ] );
-		} else {
-			add_shortcode( 'gswpts_table', [ $this, 'swptls_shortcodes' ] );
-		}
+		add_shortcode( 'gswpts_table', [ $this, 'shortcode' ] );
 	}
 
 	/**
@@ -38,44 +34,48 @@ class Shortcode {
 	 * @param  array $atts The shortcode attributes data.
 	 * @return HTML
 	 */
-	public function swptls_shortcodes_asynchronous( $atts ) {
-		if ( defined( 'ELEMENTOR_VERSION' ) && \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			return $this->swptls_shortcodes( $atts );
-		} else {
-			$output = '<h5><b>' . __( 'Table maybe deleted or can\'t be loaded.', 'sheetstowptable' ) . '</b></h5> <br>';
-
-			$output = '<div class="gswpts_tables_container gswpts_table_' . absint( $atts['id'] ) . '" id="' . absint( $atts['id'] ) . '" data-nonce="' . esc_attr( wp_create_nonce( 'gswpts_sheet_nonce_action' ) ) . '">';
-			$output .= '<h3></h3>';
-
-			$output .= '<div class="gswpts_tables_content">';
-
-			$output .= '
-                <div class="ui segment gswpts_table_loader">
-						<div class="ui active inverted dimmer">
-							<div class="ui large text loader">' . __( 'Loading', 'sheetstowptable' ) . '</div>
-						</div>
-						<p></p>
-						<p></p>
-						<p></p>
-				</div>
-            ';
-
-			$output .= '</div>';
-			$output .= $this->editTableLink( absint( $atts['id'] ) );
-			$output .= '</div>';
-			$output .= '<br><br>';
-
-			return $output;
-		}
+	public function shortcode( $atts ) {
+		return ( defined( 'ELEMENTOR_VERSION' ) && \Elementor\Plugin::$instance->editor->is_edit_mode() ) || 'on' !== get_option( 'asynchronous_loading' ) ? $this->plain_shortcode( $atts ) : $this->asynchronous_shortcode( $atts );
 	}
 
 	/**
-	 * Generate table html asynchronously.
+	 * Generate table html via ajax.
 	 *
 	 * @param  array $atts The shortcode attributes.
 	 * @return HTML
 	 */
-	public function swptls_shortcodes( $atts ) {
+	private function asynchronous_shortcode( $atts ) {
+		$output = '<h5><b>' . __( 'Table maybe deleted or can\'t be loaded.', 'sheetstowptable' ) . '</b></h5> <br>';
+
+		$output = '<div class="gswpts_tables_container gswpts_table_' . absint( $atts['id'] ) . '" id="' . absint( $atts['id'] ) . '" data-nonce="' . esc_attr( wp_create_nonce( 'gswpts_sheet_nonce_action' ) ) . '">';
+		$output .= '<div class="gswpts_tables_content">';
+
+		$output .= '
+			<div class="ui segment gswpts_table_loader">
+					<div class="ui active inverted dimmer">
+						<div class="ui large text loader">' . __( 'Loading', 'sheetstowptable' ) . '</div>
+					</div>
+					<p></p>
+					<p></p>
+					<p></p>
+			</div>
+		';
+
+		$output .= '</div>';
+		$output .= $this->editTableLink( absint( $atts['id'] ) );
+		$output .= '</div>';
+		$output .= '<br><br>';
+
+		return $output;
+	}
+
+	/**
+	 * Generate table html straight.
+	 *
+	 * @param  array $atts The shortcode attributes.
+	 * @return HTML
+	 */
+	private function plain_shortcode( $atts ) {
 		$output = '<h5><b>' . __( 'Table maybe deleted or can\'t be loaded.', 'sheetstowptable' ) . '</b></h5><br>';
 		$table = swptls()->database->fetch_table_by_id( absint( $atts['id'] ) );
 
@@ -99,16 +99,17 @@ class Shortcode {
 			$with_style = wp_validate_boolean( $settings['importStyles'] ?? false );
 			$response      = swptlspro()->helpers->loadDataByCondition( $table, $settings );
 			$styles        = swptlspro()->helpers->loadStylesByCondition( $table, $settings );
+			$images_data   = json_decode( swptlspro()->helpers->get_images_data( $sheet_id, $gid ), true );
 			$hidden_fields = [
 				'hide_column' => ! empty( $settings['hide_column'] ) ? $settings['hide_column'] : [],
 				'hide_rows'   => ! empty( $settings['hide_rows'] ) ? $settings['hide_rows'] : [],
 				'hide_cell'   => ! empty( $settings['hide_cell'] ) ? $settings['hide_cell'] : [],
 			];
 
-			$response    = swptlspro()->helpers->generate_html( $response, $styles, $hidden_fields );
+			$response    = swptlspro()->helpers->generate_html( $response, $styles, $hidden_fields, $name, $images_data );
 			$table_style = $with_style ? 'default-style' : ( ! empty( $settings['table_style'] ) ? 'gswpts_' . $settings['table_style'] : '' );
 		} else {
-			$response    = swptls()->helpers->generate_html( $response );
+			$response    = swptls()->helpers->generate_html( $response, $settings, $name );
 			$table_style = 'default-style';
 		}
 
@@ -124,12 +125,11 @@ class Shortcode {
 			wp_json_encode( $settings ),
 			esc_attr( $url )
 		);
-			$output .= $name;
-			$output .= '<div class="gswpts_tables_content">';
-				$output .= $table;
-			$output .= '</div>';
-			$output .= '<br/>';
-			$output .= $this->editTableLink( absint( $atts['id'] ) );
+		$output .= '<div class="gswpts_tables_content">';
+			$output .= $table;
+		$output .= '</div>';
+		$output .= '<br/>';
+		$output .= $this->editTableLink( absint( $atts['id'] ) );
 		$output .= '</div>';
 		$output .= '<br><br>';
 

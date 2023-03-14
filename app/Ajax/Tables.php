@@ -192,28 +192,23 @@ class Tables {
 			]);
 		}
 
-		$url       = esc_url( $table->source_url );
-		$name      = esc_attr( $table->table_name );
-		$sheet_id  = swptls()->helpers->getSheetID( $table->source_url );
-		$sheet_gid = swptls()->helpers->getGridID( $table->source_url );
-		$settings  = json_decode( $table->table_settings, true );
-		$settings  = null !== $settings ? $settings : unserialize( $table->table_settings ); // phpcs:ignore
-		$styles    = [];
-		$hidden_fields = [];
+		$from_block = isset( $_POST['fromGutenBlock'] ) ? wp_validate_boolean( $_POST['fromGutenBlock'] ) : false;
+		$url        = esc_url( $table->source_url );
+		$name       = esc_attr( $table->table_name );
+		$sheet_id   = swptls()->helpers->getSheetID( $table->source_url );
+		$sheet_gid  = swptls()->helpers->getGridID( $table->source_url );
+		$settings   = json_decode( $table->table_settings, true );
+		$settings   = null !== $settings ? $settings : unserialize( $table->table_settings ); // phpcs:ignore
+		$styles     = [];
 
 		if ( swptls()->helpers->isProActive() ) {
-			$response      = swptlspro()->helpers->loadDataByCondition( $table, $settings );
-			$styles        = swptlspro()->helpers->loadStylesByCondition( $table, $settings );
-			$hidden_fields = [
-				'hide_column' => ! empty( $settings['hide_column'] ) ? $settings['hide_column'] : [],
-				'hide_rows'   => ! empty( $settings['hide_rows'] ) ? $settings['hide_rows'] : [],
-				'hide_cell'   => ! empty( $settings['hide_cell'] ) ? $settings['hide_cell'] : [],
-			];
-
-			$response = swptlspro()->helpers->generate_html( $response, $styles, $hidden_fields );
+			$response    = swptlspro()->helpers->loadDataByCondition( $table, $settings );
+			$styles      = swptlspro()->helpers->loadStylesByCondition( $table, $settings );
+			$images_data = json_decode( swptlspro()->helpers->get_images_data( $sheet_id, $sheet_gid ), true );
+			$response    = swptlspro()->helpers->generate_html( $response, $settings, $name, $styles, $images_data, $from_block );
 		} else {
 			$response = swptls()->helpers->get_csv_data( $table->source_url, $sheet_id, $sheet_gid );
-			$response = swptls()->helpers->generate_html( $response );
+			$response = swptls()->helpers->generate_html( $response, $settings, $name, $from_block );
 		}
 
 		if ( empty( $response ) ) {
@@ -272,7 +267,7 @@ class Tables {
 			}
 
 			if ( ! empty( $_POST['type'] ) && 'fetch' === sanitize_text_field( $_POST['type'] ) ) {
-				$this->generate_sheet_html( $sheet_url );
+				$this->generate_sheet_html( $sheet_url, $settings, $name, false );
 			}
 
 			if ( 'save' === sanitize_text_field( $_POST['type'] ) || 'saved' === sanitize_text_field( $_POST['type'] ) ) {
@@ -290,7 +285,7 @@ class Tables {
 	 *
 	 * @param string $url The sheet url.
 	 */
-	public static function generate_sheet_html( string $url ) {
+	public static function generate_sheet_html( string $url, $settings, $name, $from_block ) {
 		$gid = swptls()->helpers->getGridID( $url );
 
 		if ( false === $gid && swptls()->helpers->isProActive() ) {
@@ -310,7 +305,14 @@ class Tables {
 			]);
 		}
 
-		wp_send_json_success( swptls()->helpers->generate_html( $response ) );
+		if ( swptls()->helpers->isProActive() ) {
+			$images_data = json_decode( swptlspro()->helpers->get_images_data( $sheet_id, $gid ), true );
+			$response    = swptlspro()->helpers->generate_html( $response, [], 'untitled', [], $images_data, $from_block );
+		} else {
+			$response = swptls()->helpers->generate_html( $response, $settings, $name, $from_block );
+		}
+
+		wp_send_json_success( $response );
 	}
 
 	/**
@@ -371,14 +373,14 @@ class Tables {
 	 */
 	public static function migrate_settings( array $table_settings ) {
 		$settings = [
-			'table_title'           => ! empty( $table_settings['tableTitle'] ) ? $table_settings['tableTitle'] : '',
-			'default_rows_per_page' => $table_settings['defaultRowsPerPage'],
-			'show_info_block'       => $table_settings['showInfoBlock'],
-			'show_x_entries'        => $table_settings['showXEntries'],
-			'swap_filter_inputs'    => $table_settings['swapFilterInputs'],
-			'swap_bottom_options'   => $table_settings['swapBottomOptions'],
-			'allow_sorting'         => $table_settings['allowSorting'],
-			'search_bar'            => $table_settings['searchBar'],
+			'table_title'           => isset( $table_settings['table_title'] ) ? wp_validate_boolean( $table_settings['table_title'] ) : false,
+			'default_rows_per_page' => isset( $table_settings['defaultRowsPerPage'] ) ? absint( $table_settings['defaultRowsPerPage'] ) : 10,
+			'show_info_block'       => isset( $table_settings['showInfoBlock'] ) ? wp_validate_boolean( $table_settings['showInfoBlock'] ) : false,
+			'show_x_entries'        => isset( $table_settings['showXEntries'] ) ? wp_validate_boolean( $table_settings['showXEntries'] ) : false,
+			'swap_filter_inputs'    => isset( $table_settings['swapFilterInputs'] ) ? wp_validate_boolean( $table_settings['swapFilterInputs'] ) : false,
+			'swap_bottom_options'   => isset( $table_settings['swapBottomOptions'] ) ? wp_validate_boolean( $table_settings['swapBottomOptions'] ) : false,
+			'allow_sorting'         => isset( $table_settings['allowSorting'] ) ? wp_validate_boolean( $table_settings['allowSorting'] ) : false,
+			'search_bar'            => isset( $table_settings['searchBar'] ) ? wp_validate_boolean( $table_settings['searchBar'] ) : false,
 		];
 
 		return apply_filters( 'gswpts_table_settings', $settings, $table_settings );
@@ -391,9 +393,10 @@ class Tables {
 	 * @phpcs:disable WordPress.Security.NonceVerification
 	 */
 	public function table_creation_for_gutenberg() {
-		$url = sanitize_text_field( $_POST['file_input'] );
+		$url = isset( $_POST['file_input'] ) ? sanitize_text_field( $_POST['file_input'] ) : '';
+		$action = isset( $_POST['type'] ) ? sanitize_text_field( $_POST['type'] ) : 'fetch';
 
-		if ( ! $url ) {
+		if ( ! $url && 'fetch' === $action ) {
 			wp_send_json_error([
 				'response_type' => 'empty_field',
 				'output'        => __( 'Form field is empty. Please fill out the field', 'sheetstowptable' )
@@ -404,10 +407,11 @@ class Tables {
 		$name     = ! empty( $_POST['table_name'] ) ? sanitize_text_field( $_POST['table_name'] ) : '';
 		$settings = ! empty( $_POST['table_settings'] ) && is_array( $_POST['table_settings'] ) ? $_POST['table_settings'] : [];
 		$action   = sanitize_text_field( $_POST['type'] );
+		$from_block = isset( $_POST['fromGutenBlock'] ) ? wp_validate_boolean( $_POST['fromGutenBlock'] ) : false;
 
 		switch ( $action ) {
 			case 'fetch':
-				$this->generate_sheet_html( $url );
+				$this->generate_sheet_html( $url, $settings, $name, $from_block );
 				break;
 
 			case 'save':

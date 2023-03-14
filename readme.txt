@@ -4,7 +4,7 @@ Tags: Google Sheets to WordPress, Google sheets, WordPress table, data table, gu
 Requires at least: 5.0
 Tested up to: 6.1
 Requires PHP: 5.4
-Stable tag: 2.13.2
+Stable tag: 2.13.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,44 +79,46 @@ After you set up a table, a shortcode is generated automatically. All you need t
 
 👁️ [View Demo](https://go.wppool.dev/5uYL) | 🚀  [Get The PRO Version](https://go.wppool.dev/Hat0)
 
-=== 💰Pro Features💰 ===
+=== Pro Features ===
+
+🤩 Experience the full power of table sync and rich customization with Sheets to WP Table Pro version.
 
 
-🎉 **All Free Features**
+1. **All Free Features**
 
-📱 **Responsive Table:** Sheets to WP Table Live Sync plugin is responsive for any device. The plugin allows collapsing on mobile and tablet screens.
+2. **Responsive Table:** Sheets to WP Table Live Sync plugin is responsive for any device. The plugin allows collapsing on mobile and tablet screens.
 
-📥 **Export table:** Table exporting via ***CSV***, ***Excel***, ***PDF***, ***JSON***, ***Print***, ***Copy*** is easy on this plugin.
+3. **Export table:** Table exporting via ***CSV***, ***Excel***, ***PDF***, ***JSON***, ***Print***, ***Copy*** is easy on this plugin.
 
-🔄 **Unlimited Row Sync From Google Sheets:** Fetch as many rows as you want to show as WordPress tables. Syncing from Google Sheets to WordPress tables is now easier than ever.
+4. **Unlimited Row Sync From Google Sheets:** Fetch as many rows as you want to show as WordPress tables. Syncing from Google Sheets to WordPress tables is now easier than ever.
 
-🚧 **Elementor Widget Support:** Sheets to WP Table Live Sync supports Elementor widget. Organize your table data effortlessly than ever.
+5. **Elementor Widget Support:** Sheets to WP Table Live Sync supports Elementor widget. Organize your table data effortlessly than ever.
 
-🖱️ **Vertical Scroll/Sticky Header:** This feature allows you to scroll vertically in the table. Activating this feature will allow the table to behave as a sticky header.
+6. **Vertical Scroll/Sticky Header:** This feature allows you to scroll vertically in the table. Activating this feature will allow the table to behave as a sticky header.
 
-📦 **Format Table Cell:** Format the table cell as like google sheet cell formatting. Format your cell as Wrap OR Expanded style.
+7. **Format Table Cell:** Format the table cell as like google sheet cell formatting. Format your cell as Wrap OR Expanded style.
 
-🔗 **Link Support:** Enable this feature to import URLs/Links from Google Sheets. All the URLs/Links will be shown as links in the table instead of text. You can change the link behavior of how to redirect your user when they click on those links.
+8. **Link Support:** Enable this feature to import URLs/Links from Google Sheets. All the URLs/Links will be shown as links in the table instead of text. You can change the link behavior of how to redirect your user when they click on those links.
 
-🎨 **Table Styles:** Pre-built amazing table styles. Each individual style is different from one another. You can select your most liked table styles with just 1 click.
+9. **Table Styles:** Pre-built amazing table styles. Each individual style is different from one another. You can select your most liked table styles with just 1 click.
 
-✔️ **Multiple Spreadsheet Tab:** Enabling this feature will allow user/admin to choose & save multiple Google sheet tabs from a single Google spreadsheet.
+10. **Multiple Spreadsheet Tab:** Enabling this feature will allow user/admin to choose & save multiple Google sheet tabs from a single Google spreadsheet.
 
-🖌️ **Custom CSS:** Write your own custom CSS to design the table or the page itself. Your custom-written CSS will be applied to the front end of the website.
+11. **Custom CSS:** Write your own custom CSS to design the table or the page itself. Your custom-written CSS will be applied to the front end of the website.
 
-🤚 **Horizontal Dragging:** User will be able to drag the table horizontally. This will improve the reading experience of the table for the user's.
+12. **Horizontal Dragging:** User will be able to drag the table horizontally. This will improve the reading experience of the table for the user's.
 
-🙈 **Hide column:** Hide your google sheet table column on desktop screen OR mobile screens. Protect you data if you don’t want to publish everything in the web.
+13. **Hide column:** Hide your google sheet table column on desktop screen OR mobile screens. Protect you data if you don’t want to publish everything in the web.
 
-👀 **Hide Row:** Hide your google sheet table rows based on your custom row selection. Hide those rows if you don’t want to show those secret rows in your table.
+14. **Hide Row:** Hide your google sheet table rows based on your custom row selection. Hide those rows if you don’t want to show those secret rows in your table.
 
-🚫 **Hide Cell:** Hide your google sheet cell data based on your custom cell selection.
+15. **Hide Cell:** Hide your google sheet cell data based on your custom cell selection.
 
-🎨 **Import Sheet Styles:** Import cell background color & cell font color, font size, font widget, font family & all other style from google sheet.
+16. **Import Sheet Styles:** Import cell background color & cell font color, font size, font widget, font family & all other style from google sheet.
 
-🖼️ **Image Support:** Load image from any url that contains image. Just add the image url in your sheet and it will load that image in your website. 
+17. **Image Support:** Load image from any url that contains image. Just add the image url in your sheet and it will load that image in your website. 
 
-📑 **Tab Management:** Manage your all the tables in 1 place as a tab. This feature enables you to effectively manage your data from multiple sheets.
+18. **Tab Management:** Manage your all the tables in 1 place as a tab. This feature enables you to effectively manage your data from multiple sheets.
 
 
 
@@ -189,6 +191,9 @@ No. Sheets To WP Table Live Sync is a very user-friendly and simple plugin. Just
 
 
 == Changelog ==
+
+= 2.13.3 - 14 MAR 2023 =
+* FIXED: Bug fixes and performance enhancement
 
 = 2.13.0 - 22 FEB 2023 =
 * ADDED: Code refactoring
