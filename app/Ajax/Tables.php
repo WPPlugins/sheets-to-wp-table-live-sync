@@ -204,7 +204,8 @@ class Tables {
 		if ( swptls()->helpers->isProActive() ) {
 			$response    = swptlspro()->helpers->loadDataByCondition( $table, $settings );
 			$styles      = swptlspro()->helpers->loadStylesByCondition( $table, $settings );
-			$images_data = json_decode( swptlspro()->helpers->get_images_data( $sheet_id, $sheet_gid ), true );
+			$images_data = swptlspro()->helpers->get_images_data( $sheet_id, $sheet_gid );
+			$images_data = is_array( $images_data ) ? $images_data : json_decode( $images_data, true );
 			$response    = swptlspro()->helpers->generate_html( $response, $settings, $name, $styles, $images_data, $from_block );
 		} else {
 			$response = swptls()->helpers->get_csv_data( $table->source_url, $sheet_id, $sheet_gid );
