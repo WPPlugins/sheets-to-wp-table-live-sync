@@ -4,7 +4,7 @@ Tags: Google Sheets to WordPress, Google sheets, WordPress table, data table, gu
 Requires at least: 5.0
 Tested up to: 6.2
 Requires PHP: 5.4
-Stable tag: 2.13.5
+Stable tag: 2.13.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -191,6 +191,9 @@ No. Sheets To WP Table Live Sync is a very user-friendly and simple plugin. Just
 
 
 == Changelog ==
+
+= 2.13.6 - 28 MAR 2023 =
+* FIXED: Popup background image issue.
 
 = 2.13.5 - 28 MAR 2023 =
 * Compatibility tested with WordPress version 6.2
