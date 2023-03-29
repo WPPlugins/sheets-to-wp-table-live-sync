@@ -304,8 +304,8 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @return string
 		 */
 		public function get_default_background_image_url() {
-			$image_url = file_exists( __DIR__ . '/background-image.png' )
-				? plugin_dir_url( __FILE__ ) . '/background-image.png'
+			$image_url = file_exists( __DIR__ . '/background-image-not-cached.png' )
+				? plugin_dir_url( __FILE__ ) . '/background-image-not-cached.png'
 				: 'https://raw.githubusercontent.com/imjafran/sample-images/master/stock-sync-with-google-sheet-for-woocommerce.png';
 			return apply_filters( 'wppool_popup_image', $image_url );
 		}
@@ -1236,7 +1236,7 @@ if ( ! class_exists( 'WPPOOL_Plugin' ) ) {
 		 * @return string
 		 */
 		public function get_plugin_image() {
-			return plugin_dir_url( __FILE__ ) . 'background-image.png';
+			return plugin_dir_url( __FILE__ ) . 'background-image-not-cached.png';
 		}
 
 		/**
