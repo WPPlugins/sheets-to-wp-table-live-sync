@@ -2,7 +2,7 @@
 /**
  * Displays general settings template.
  *
- * @package SWPTLS
+ * @package GSWPTS
  */
 
 // If direct access than exit the file.
@@ -35,21 +35,21 @@ table {
 
 			<div class="row heading_row">
 				<div class="col-12 d-flex justify-content-start p-0 align-items-center">
-					<img src="<?php echo esc_url( SWPTLS_BASE_URL . 'assets/public/images/logo_30_30.svg' ); ?>"
+					<img src="<?php echo esc_url( GSWPTS_BASE_URL . 'assets/public/images/admin-icon-elementor.svg' ); ?>"
 						alt="sheets-logo">
 					<span class="ml-2">
-						<strong><?php echo esc_html( SWPTLS_PLUGIN_NAME ); ?></strong>
+						<strong><?php echo esc_html( GSWPTS_PLUGIN_NAME ); ?></strong>
 					</span>
 					<span class="gswpts_changelogs"></span>
 				</div>
 				<div class="col-12 p-0 mt-2 d-flex justify-content-between align-items-center">
 					<h4 class="m-0">
-						<?php esc_html_e( 'General Settings', 'sheetstowptable' ); ?>
+						<?php esc_html_e( 'General Settings', 'sheets-to-wp-table-live-sync' ); ?>
 					</h4>
 					<span>
 						<button type="submit" name="submit" id="submit" class="button ui violet m-0"
 							value="Save Changes">
-							<?php esc_html_e( 'Save Changes', 'sheetstowptable' ); ?>
+							<?php esc_html_e( 'Save Changes', 'sheets-to-wp-table-live-sync' ); ?>
 							&nbsp; <i class='fas fa-save'></i>
 						</button>
 					</span>
@@ -60,7 +60,7 @@ table {
 				<div class="col-md-12 pt-2 pb-2 pl-4 pr-4">
 					<div class="gswpts_settings_container">
 						<?php settings_fields( 'gswpts_general_setting' ); ?>
-						<?php do_settings_sections( 'gswpts-general-settings' ); ?>
+						<?php do_settings_sections( 'swptls-general-settings' ); ?>
 					</div>
 				</div>
 			</div>

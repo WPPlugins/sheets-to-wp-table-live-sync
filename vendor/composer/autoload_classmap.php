@@ -7,19 +7,4 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
-    'SWPTLS\\Admin' => $baseDir . '/app/Admin.php',
-    'SWPTLS\\Ajax' => $baseDir . '/app/Ajax.php',
-    'SWPTLS\\Ajax\\FetchProducts' => $baseDir . '/app/Ajax/FetchProducts.php',
-    'SWPTLS\\Ajax\\ManageNotices' => $baseDir . '/app/Ajax/ManageNotices.php',
-    'SWPTLS\\Ajax\\Tables' => $baseDir . '/app/Ajax/Tables.php',
-    'SWPTLS\\Ajax\\UdTables' => $baseDir . '/app/Ajax/UdTables.php',
-    'SWPTLS\\Assets' => $baseDir . '/app/Assets.php',
-    'SWPTLS\\Database' => $baseDir . '/app/Database.php',
-    'SWPTLS\\Helpers' => $baseDir . '/app/Helpers.php',
-    'SWPTLS\\Multisite' => $baseDir . '/app/Multisite.php',
-    'SWPTLS\\Notices' => $baseDir . '/app/Notices.php',
-    'SWPTLS\\SWPTLS' => $baseDir . '/app/SWPTLS.php',
-    'SWPTLS\\Settings' => $baseDir . '/app/Settings.php',
-    'SWPTLS\\SettingsApi' => $baseDir . '/app/SettingsApi.php',
-    'SWPTLS\\Shortcode' => $baseDir . '/app/Shortcode.php',
 );

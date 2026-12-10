@@ -1,0 +1,62 @@
+<?php
+/**
+ * Displays affiliate notices.
+ *
+ * @package GSWPTS
+ */
+
+// If direct access than exit the file.
+defined( 'ABSPATH' ) || exit;
+
+$pink_diamond = GSWPTS_BASE_URL . 'assets/public/icons/top-banner/pink-diamond.svg';
+?>
+
+<div class="swptls-upgrade-banner">
+	<span class="swptls-upgrade-close"></span>
+	<div class="banner-content">
+		<div class="image-icon">
+			<img class="swptls-image-icon" src="<?php echo esc_url($pink_diamond); ?>" alt="">
+		</div>
+		
+		<div class="content">
+			<h3><?php esc_html_e('Advance sheets design and many more premium features are available in ', 'sheets-to-wp-table-live-sync'); ?> <span><?php esc_html_e('FlexTable Pro', 'sheets-to-wp-table-live-sync'); ?></span> <?php esc_html_e('plugin 😍', 'sheets-to-wp-table-live-sync'); ?></h3>
+
+			<div class="upgrade-btn-wrapper">
+				<a href="<?php echo esc_url('https://go.wppool.dev/KfVZ'); ?>" target="_blank" class="upgrade-button"><?php esc_html_e('Upgrade Now', 'sheets-to-wp-table-live-sync'); ?> <span></span></a>
+			</div>
+
+		</div>
+		
+	</div>
+	
+</div>
+
+<script>
+jQuery(document).ready(function($) {
+	$(document).on('click', '.swptls-upgrade-close', (e) => {
+		e.preventDefault();
+
+		let target = $(e.currentTarget);
+		let dataValue = 'hide_notice';
+
+		$.ajax({
+			type: "POST",
+			url: "<?php echo esc_url(admin_url( 'admin-ajax.php' )); ?>", // phpcs:ignore
+			data: {
+				action: 'gswpts_notice_action',
+				nonce: '<?php echo esc_attr( wp_create_nonce( 'gswpts_notices_nonce' ) ); ?>',
+				info: {
+					type: 'hide_notice',
+					value: dataValue
+				},
+				actionType: 'upgrade_notice'
+			},
+			success: response => {
+				if (response.data.response_type === 'success') {
+					$('.swptls-upgrade-banner').slideUp();
+				}
+			}
+		});
+	})
+});
+</script>

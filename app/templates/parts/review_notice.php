@@ -2,179 +2,237 @@
 /**
  * Displays review notice.
  *
- * @package SWPTLS
+ * @package GSWPTS
  */
 
 // If direct access than exit the file.
 defined( 'ABSPATH' ) || exit;
 
+$rating = GSWPTS_BASE_URL . 'assets/public/icons/top-banner/rating-mode.svg';
 ?>
-<style>
-.gswpts-review-notice p {
-	font-size: 17px;
-}
 
-/* .gswpts-review-notice strong>a {
-	color: #2ecc40;
-} */
+<div class="swptls-ratting-banner">
+	<div class="banner-content" data-value="hide_notice">
+		<span class="swptls-ratting-open"></span>
+		<div class="swptls-influencer-image">
+			<img class="swptls-image-icon" src="<?php echo esc_url($rating); ?>" alt="">
+		</div>
+		<div class="swptls-influencer-wrapper">
+		<h3 class="rating-heading"><?php esc_html_e('Seems like ', 'sheets-to-wp-table-live-sync'); ?><span class="sheets-plugin-title"><?php esc_html_e('FlexTable', 'sheets-to-wp-table-live-sync'); ?></span><?php esc_html_e(' is bringing you value 🥳', 'sheets-to-wp-table-live-sync'); ?></h3>
 
-.gswpts-review-notice .notice-actions {
-	display: flex;
-	flex-direction: column;
-}
-
-.gswpts-review-notice .notice-overlay {
-	position: absolute;
-	top: 20%;
-	left: 50%;
-	transform: translateX(-50%);
-	padding: 15px 70px 15px 15px;
-	background: #fff;
-	border-radius: 4px;
-	opacity: 0;
-	transition: all 0.5s ease;
-}
-
-.gswpts-review-notice .notice-overlay.active {
-	opacity: 1;
-	z-index: 111;
-}
-
-.gswpts-review-notice .notice-overlay-wrap {
-	transition: all 0.5s ease;
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	opacity: 0;
-	pointer-events: none;
-	z-index: 99;
-}
-
-.gswpts-review-notice .notice-overlay-wrap.active {
-	background: #000000a6;
-	opacity: 1;
-	pointer-events: all;
-}
-
-.gswpts-review-notice .notice-overlay-actions {
-	display: flex;
-	flex-direction: column;
-}
-
-.gswpts-review-notice .promo_close_btn {
-	position: absolute;
-	top: 0;
-	right: 0;
-	margin: 5px 5px 0 0;
-	cursor: pointer;
-}
-</style>
-<div class="notice notice-large is-dismissible notice-info gswpts-review-notice">
-	<p><?php esc_html_e( 'Hi there, it seems like', 'sheetstowptable' ); ?>
-		<a href="https://wordpress.org/plugins/sheets-to-wp-table-live-sync/" target="_blank">
-			<?php echo esc_html( SWPTLS_PLUGIN_NAME ); ?>
-		</a> <?php esc_html_e( 'is bringing you some value, and that is pretty awesome! Can you please show us some love and rate', 'sheetstowptable' ); ?> 
-		<a href="https://wordpress.org/plugins/sheets-to-wp-table-live-sync/" target="_blank">
-			<?php echo esc_html( SWPTLS_PLUGIN_NAME ); ?>
-		</a> <?php esc_html_e( 'on WordPress? It will take two minutes of your time, and will really help us spread the world.', 'sheetstowptable' ); ?>
-	</p>
-
-	<div class="notice-actions">
-		<a href="https://wordpress.org/support/plugin/sheets-to-wp-table-live-sync/reviews/?filter=5#new-post"
-			target="_blank"><?php esc_html_e( 'I\'d love to help', 'sheetstowptable' ); ?> :)</a>
-		<a href="#" class="remind_later"><?php esc_html_e( 'Not this time', 'sheetstowptable' ); ?></a>
-		<a href="#" class="hide_notice" data-value="hide_notice"><?php esc_html_e( 'I\'ve already rated you', 'sheetstowptable' ); ?></a>
-	</div>
-
-	<div class="notice-overlay-wrap">
-		<div class="notice-overlay">
-			<h4><?php esc_html_e( 'Would you like us to remind you about this later?', 'sheetstowptable' ); ?></h4>
-
-			<div class="notice-overlay-actions">
-				<a href="#" data-value="3"><?php esc_html_e( 'Remind me in 3 days', 'sheetstowptable' ); ?></a>
-				<a href="#" data-value="10"><?php esc_html_e( 'Remind me in 10 days', 'sheetstowptable' ); ?></a>
-				<a href="#" data-value="hide_notice"><?php esc_html_e( 'Don\'t remind me about this', 'sheetstowptable' ); ?></a>
+			<p class="review-notice"><?php esc_html_e( "Hi there! You've been using FlexTable for a while. Would you consider leaving us a 😍 5-star review? Your feedback will help us to develop better features and spread the word.", 'sheets-to-wp-table-live-sync' ); ?></p>
+			<div class="link-wrapper notice-actions">
+				<h3><?php esc_attr_e( 'Please Rate Us:', 'sheets-to-wp-table-live-sync' ); ?></h3>
+				<div class="bottom-fields">
+				<div class="rating-container">
+					<span class="ratting-yellow-icon 1"></span>
+					<span class="ratting-yellow-icon 2"></span>
+					<span class="ratting-yellow-icon 3"></span>
+					<span class="ratting-yellow-icon 4"></span>
+					<span class="ratting-yellow-icon 5"></span>
+				</div> 
+				<a href="#" class="hide_notice already-did-hook" data-value="hide_notice"><?php esc_html_e('I already did it', 'sheets-to-wp-table-live-sync'); ?></a>
+				</div>
 			</div>
-
-			<span class="promo_close_btn">
-				<?php require SWPTLS_BASE_PATH . 'assets/public/icons/times-circle-solid.svg' ?>
-			</span>
 		</div>
 	</div>
+	<!-- style="display: none;" -->
+	<div id="popup1" class="ratting_popup-container" style="display: none;"> 
+		<div class="ratting_popup-content">
+			<a href="#" target="_blank" class="close ratting_close_button cross_to_close">&times;</a>
+			<div class="ratting_first_section2">
+				<div class="ratting_popup_wrap">
+					<h4><?php esc_html_e('Would you like to be remind in the future?', 'sheets-to-wp-table-live-sync'); ?></h4>
+				</div>
+				<div class="ratting_select-wrapper">
+					<span class="remind-title"><?php esc_html_e('Remind Me After:', 'sheets-to-wp-table-live-sync'); ?></span>
+					<div class="custom-select">
+						<span class="selected-option" data-value="7"><?php esc_html_e('7 Days', 'sheets-to-wp-table-live-sync'); ?>
+						</span>
+						<ul class="options-list">
+							<li data-value="7"><?php esc_html_e('7 Days', 'sheets-to-wp-table-live-sync'); ?></li>
+							<li data-value="14"><?php esc_html_e('14 Days', 'sheets-to-wp-table-live-sync'); ?></li>
+							<li class="remind-me-text" data-value="hide_notice"><?php esc_html_e('Remind me never', 'sheets-to-wp-table-live-sync'); ?></li>
+						</ul>
+					</div>
+
+					<div class="promo_close_btn_submit">
+						<button class="ratting_custom-button ratting_submit_button2 promo_close_btn"><?php esc_html_e('Ok', 'sheets-to-wp-table-live-sync'); ?></button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
 </div>
 
 
 <script>
-	jQuery(document).ready(function($) {
-		$('.gswpts-review-notice .notice-actions > a').click(e => {
 
-			let target = $(e.currentTarget);
+jQuery(document).ready(function($) {
+	/**
+	 * Custom select
+	 */
+	$(document).ready(function() {
 
-			if (target.hasClass('hide_notice') || target.hasClass('remind_later')) {
-				e.preventDefault();
-			}
-
-			if (target.hasClass('remind_later')) {
-				$('.gswpts-review-notice .notice-overlay-wrap').addClass('active')
-				$('.gswpts-review-notice .notice-overlay').addClass('active')
-			}
-
-			if (target.hasClass('hide_notice')) {
-
-				$.ajax({
-					type: "POST",
-					url: "<?php echo admin_url( 'admin-ajax.php' ) ?>",
-					data: {
-						action: 'gswpts_notice_action',
-						nonce: '<?php echo esc_attr( wp_create_nonce( 'swptls_notices_nonce' ) ); ?>',
-						info: {
-							type: 'hide_notice'
-						},
-						actionType: 'review_notice'
-					},
-					success: response => {
-						if (response.data.response_type === 'success') {
-							$('.gswpts-review-notice').slideUp();
-						}
-					}
-				});
-			}
-		})
-		$('.gswpts-review-notice .promo_close_btn').click(e => {
-			e.preventDefault();
-			$('.gswpts-review-notice .notice-overlay').removeClass('active')
-			$('.gswpts-review-notice .notice-overlay-wrap').removeClass('active')
-		})
-
-		$('.gswpts-review-notice .notice-overlay-actions > a').click(e => {
-			e.preventDefault();
-			$('.gswpts-review-notice .notice-overlay').removeClass('active')
-			$('.gswpts-review-notice .notice-overlay-wrap').removeClass('active')
-
-			let target = $(e.currentTarget);
-			let dataValue = target.attr('data-value');
-
-			$.ajax({
-				type: "POST",
-				url: "<?php echo admin_url( 'admin-ajax.php' ) ?>",
-				data: {
-					action: 'gswpts_notice_action',
-					nonce: '<?php echo esc_attr( wp_create_nonce( 'swptls_notices_nonce' ) ); ?>',
-					info: {
-						type: 'reminder',
-						value: dataValue
-					},
-					actionType: 'review_notice'
-				},
-				success: response => {
-					if (res.data.response_type === 'success') {
-						$('.gswpts-review-notice').slideUp();
-					}
+		function adjustButtonMargin() {
+			var isOpen = $('.custom-select').hasClass('open');
+			if (isOpen) {
+				var isVisible = $('.options-list').is(':visible');
+				if (isVisible) {
+					$('.ratting_custom-button').css('margin-top', '185px');
+				} else {
+					$('.ratting_custom-button').css('margin-top', 'unset');
 				}
-			});
+			} else {
+				$('.ratting_custom-button').css('margin-top', 'unset');
+			}
+		}
 
-		})
+		$('.selected-option').click(function() {
+			$('.options-list').toggle();
+			$('.custom-select').toggleClass('open');
+			adjustButtonMargin();
+		});
+
+		$('.options-list li').click(function() {
+			var selectedValue = $(this).attr('data-value');
+
+			// Update the data-value attribute of the selected-option span
+			$('.selected-option').attr('data-value', selectedValue);
+			// Update the text content of the selected-option span
+			$('.selected-option').text($(this).text());
+			$('.options-list').hide();
+			$('.custom-select').removeClass('open');
+			$('.ratting_custom-button').css('margin-top', 'unset');
+
+		});
+
+		// Close the dropdown when clicking outside of it
+		$(document).click(function(event) {
+			if (!$(event.target).closest('.custom-select').length) {
+				$('.options-list').hide();
+				$('.custom-select').removeClass('open');
+				adjustButtonMargin();
+			}
+		});
+
+		// Handle adjustment when the options-list is toggled
+		$('.options-list').on('toggle', function() {
+			adjustButtonMargin();
+		});
 	});
+
+
+	// I already did button .
+	$('.swptls-ratting-banner .hide_notice').click(e => {
+		e.preventDefault();
+		$.ajax({
+			type: "POST",
+			url: "<?php echo esc_url(admin_url( 'admin-ajax.php' )); ?>",
+			data: {
+				action: 'gswpts_notice_action',
+				nonce: '<?php echo esc_attr( wp_create_nonce( 'gswpts_notices_nonce' ) ); ?>',
+				info: {
+					type: 'hide_notice'
+				},
+				actionType: 'review_notice'
+			},
+			success: response => {
+				if (response.data.response_type === 'success') {
+					$('.swptls-ratting-banner').slideUp();
+				}
+			}
+		});
+		
+	})
+
+	/* Open popup when click the X icon*/
+	$('.swptls-ratting-open').click(function(e) {
+		// Prevent the event from reaching the document.
+		e.stopPropagation(); 
+		$('#popup1').show();
+	});
+
+	// Close the popup when clicking outside of ratting_popup-content.
+	$(document).on('click', function(event) {
+		if (!$(event.target).closest('.ratting_popup-content').length && !$(event.target).is('.cross_to_close')) {
+			// Check if the click is outside the popup content and not on the close button
+			$('#popup1').hide();
+		}
+	});
+
+	// Close the popup when clicking on the close button.
+	$('.cross_to_close').click(function(e) {
+		e.preventDefault();
+		$('#popup1').hide();
+	});
+
+	// When click in popup ok or X icon. 
+	$('.ratting_popup-container .promo_close_btn').click(e => {
+		e.preventDefault();
+		// Get the selected option value from the dropdown.
+		dataValue = $('.selected-option').attr('data-value');
+
+		// Perform AJAX request.
+		$.ajax({
+			type: "POST",
+			url: "<?php echo esc_url(admin_url( 'admin-ajax.php' )); ?>",
+			data: {
+				action: 'gswpts_notice_action',
+				nonce: '<?php echo esc_attr( wp_create_nonce( 'gswpts_notices_nonce' ) ); ?>',
+				info: {
+					type: 'reminder',
+					value: dataValue
+				},
+				actionType: 'review_notice'
+			},
+			success: response => {
+				if (response.data.response_type === 'success') {
+					$('.swptls-ratting-banner').slideUp();
+				}
+			}
+		});
+	});
+
+
+	// Ratting 
+	$('.ratting-yellow-icon').hover(
+		function() {
+			// Remove existing orange and gray classes
+			$('.ratting-yellow-icon').removeClass('ratting-orange-icon ratting-gray-icon');
+			
+			// Get the index of the hovered star
+			var currentIndex = $(this).index() + 1;
+
+			// Add orange class to stars up to the hovered one
+			$('.ratting-yellow-icon:lt(' + currentIndex + ')').addClass('ratting-orange-icon');
+
+			// Add gray class to the remaining stars
+			$('.ratting-yellow-icon:gt(' + (currentIndex - 1) + ')').addClass('ratting-gray-icon');
+		},
+		function() {
+			// Remove all hover-related classes and set to yellow
+			$('.ratting-yellow-icon').removeClass('ratting-orange-icon ratting-gray-icon').addClass('ratting-yellow-icon');
+		}
+	);
+
+	// Add click event to stars
+	$('.ratting-yellow-icon').click(function() {
+		// Add 'rated' class to the clicked stars
+		$(this).addClass('rated');
+	});
+
+	// Click event for the rating container
+	$('.rating-container').click(function() {
+		var orangeIcons = $('.ratting-orange-icon').length;
+
+		if (orangeIcons === 5) {
+			window.open('https://wordpress.org/support/plugin/sheets-to-wp-table-live-sync/reviews/', '_blank');
+		} else {
+			window.open('https://wppool.dev/contact/', '_blank');
+		}
+	});
+
+});
 </script>

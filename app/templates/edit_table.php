@@ -2,7 +2,7 @@
 /**
  * Displays create tables template.
  *
- * @package SWPTLS
+ * @package GSWPTS
  */
 
 // If direct access than exit the file.
@@ -24,29 +24,33 @@ $table_id = ! empty( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore
 	<div class="child_container mt-4 create_table_content transition hidden">
 		<div class="row heading_row">
 			<div class="col-12 d-flex justify-content-start p-0 align-iteml-center">
-				<img src="<?php echo esc_url( SWPTLS_BASE_URL . 'assets/public/images/logo_30_30.svg' ); ?>" alt="">
+				<img src="<?php echo esc_url( GSWPTS_BASE_URL . 'assets/public/images/admin-icon-elementor.svg' ); ?>" alt="">
 				<span class="ml-2">
-					<strong><?php echo esc_html( SWPTLS_PLUGIN_NAME ); ?></strong>
+					<strong><?php echo esc_html( GSWPTS_PLUGIN_NAME ); ?></strong>
 				</span>
 				<span class="gswpts_changelogs" style="margin-top: -5px;"></span>
 			</div>
 		</div>
 		<div class="row mt-3">
 			<div class="col-12 p-0 d-flex align-items-center">
-				<a class="ui violet button" href="<?php echo admin_url( 'admin.php?page=gswpts-dashboard' ) ?>">
-					<i class="fas fa-angle-double-left"></i> <?php esc_html_e( 'Back', 'sheetstowptable' ); ?>
+				<!-- phpcs:ignore -->
+				<a class="ui violet button"
+					href="<?php echo esc_url(admin_url( 'admin.php?page=swptls-dashboard' )); ?>">
+					<i class="fas fa-angle-double-left"></i> <?php esc_html_e( 'Back', 'sheets-to-wp-table-live-sync' ); ?>
 				</a>
 
 				<div class="col p-0 d-flex align-items-center justify-content-end">
 					<button id="create_button"
-						class="positive ui transition button m-0 mr-2 <?php echo isset( $table_id ) && ! empty( $table_id ) ? '' : 'transition hidden' ?>"
-						style="padding-left: 30px;" data-nonce="<?php echo esc_attr( wp_create_nonce( 'swptls_sheet_creation_nonce' ) ); ?>">
-						<?php esc_html_e( 'Create New', 'sheetstowptable' ); ?> &nbsp; <i class="fas fa-plus"></i>
+						class="positive ui transition button m-0 mr-2 <?php echo isset( $table_id ) && ! empty( $table_id ) ? '' : 'transition hidden'; ?>"
+						style="padding-left: 30px;"
+						data-nonce="<?php echo esc_attr( wp_create_nonce( 'gswpts_sheet_creation_nonce' ) ); ?>">
+						<?php esc_html_e( 'Create New', 'sheets-to-wp-table-live-sync' ); ?> &nbsp; <i class="fas fa-plus"></i>
 					</button>
 					<button class="ui violet button m-0 transition hidden fetch_save_btn" type="button"
-						req-type="<?php echo ! empty( $table_id ) ? 'save' : 'fetch' ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'swptls_sheet_creation_nonce' ) ); ?>">
+						req-type="<?php echo ! empty( $table_id ) ? 'save' : 'fetch'; ?>"
+						data-nonce="<?php echo esc_attr( wp_create_nonce( 'gswpts_sheet_creation_nonce' ) ); ?>">
 						<span class="btn_text">
-							<?php echo isset( $table_id ) && ! empty( $table_id ) ? esc_html__( 'Save Table', 'sheetstowptable' ) : esc_html__( 'Fetch Data', 'sheetstowptable' ); ?>
+							<?php echo isset( $table_id ) && ! empty( $table_id ) ? esc_html__( 'Save Table', 'sheets-to-wp-table-live-sync' ) : esc_html__( 'Fetch Data', 'sheets-to-wp-table-live-sync' ); ?>
 						</span>
 						&nbsp;
 						<?php if ( isset( $table_id ) && ! empty( $table_id ) ) { ?>
@@ -61,19 +65,19 @@ $table_id = ! empty( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore
 			<div class="col-12 p-0" id="gswpts_tabs">
 				<div class="tabs">
 					<input type="radio" id="tab1" name="tab-control" checked>
-					<input <?php echo isset( $table_id ) && ! empty( $table_id ) ? '' : 'disabled' ?> type="radio" id="tab2"
-						name="tab-control" class="secondary_inputs">
-					<input <?php echo isset( $table_id ) && ! empty( $table_id ) ? '' : 'disabled' ?> type="radio" id="tab3"
-						name="tab-control" class="secondary_inputs">
-					<input <?php echo isset( $table_id ) && ! empty( $table_id ) ? '' : 'disabled' ?> type="radio" id="tab4"
-						name="tab-control" class="secondary_inputs">
+					<input <?php echo isset( $table_id ) && ! empty( $table_id ) ? '' : 'disabled'; ?> type="radio"
+						id="tab2" name="tab-control" class="secondary_inputs">
+					<input <?php echo isset( $table_id ) && ! empty( $table_id ) ? '' : 'disabled'; ?> type="radio"
+						id="tab3" name="tab-control" class="secondary_inputs">
+					<input <?php echo isset( $table_id ) && ! empty( $table_id ) ? '' : 'disabled'; ?> type="radio"
+						id="tab4" name="tab-control" class="secondary_inputs">
 					<ul>
-						<li title="<?php echo esc_attr( 'Data Source' ) ?>" class="tables_settings"
-							data-btn-text="<?php echo isset( $table_id ) && ! empty( $table_id ) ? esc_attr( 'Save Table' ) : esc_attr( 'Fetch Data' ) ?>"
+						<li title="<?php echo esc_attr( 'Data Source' ); ?>" class="tables_settings"
+							data-btn-text="<?php echo isset( $table_id ) && ! empty( $table_id ) ? esc_attr( 'Save Table' ) : esc_attr( 'Fetch Data' ); ?>"
 							data-attr-text="<?php echo isset( $table_id ) && ! empty( $table_id ) ? esc_attr( 'save' ) : esc_attr( 'fetch' ); ?>">
 							<label for="tab1" role="button">
 								<i class="fas fa-box-open"></i>
-								<span><?php esc_html_e( 'Data Source', 'sheetstowptable' ); ?></span>
+								<span><?php esc_html_e( 'Data Source', 'sheets-to-wp-table-live-sync' ); ?></span>
 							</label>
 						</li>
 
@@ -83,7 +87,7 @@ $table_id = ! empty( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore
 							data-attr-text="<?php echo esc_attr( 'save_changes' ); ?>">
 							<label for="tab2" role="button">
 								<i class="fas fa-cogs"></i>
-								<span><?php esc_html_e( 'Display Settings', 'sheetstowptable' ); ?></span>
+								<span><?php esc_html_e( 'Display Settings', 'sheets-to-wp-table-live-sync' ); ?></span>
 							</label>
 						</li>
 
@@ -93,7 +97,7 @@ $table_id = ! empty( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore
 							data-attr-text="<?php echo esc_attr( 'save_changes' ); ?>">
 							<label for="tab3" role="button">
 								<i class="fas fa-sort-amount-up-alt"></i>
-								<span><?php esc_html_e( 'Sort & Filter', 'sheetstowptable' ); ?></span>
+								<span><?php esc_html_e( 'Sort & Filter', 'sheets-to-wp-table-live-sync' ); ?></span>
 							</label>
 						</li>
 
@@ -103,7 +107,7 @@ $table_id = ! empty( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore
 							data-attr-text="<?php echo esc_attr( 'save_changes' ); ?>">
 							<label for="tab4" role="button">
 								<i class="fas fa-tools"></i>
-								<span><?php esc_html_e( 'Table Tools', 'sheetstowptable' ); ?></span>
+								<span><?php esc_html_e( 'Table Tools', 'sheets-to-wp-table-live-sync' ); ?></span>
 							</label>
 						</li>
 					</ul>
@@ -115,14 +119,15 @@ $table_id = ! empty( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore
 						<section>
 							<div class="col-12 p-0">
 								<form id="gswpts_create_table" class="ui form">
-									<?php swptls()->helpers->nonceField( 'gswpts_sheet_nonce_action', 'gswpts_sheet_nonce' ); ?>
+									<?php gswpts()->helpers->nonce_field( 'gswpts_sheet_nonce_action', 'gswpts_sheet_nonce' ); ?>
 									<div class="row input_fields">
 										<div class="col-12 col-md-3">
 											<div class="ui fluid search selection dropdown" id="table_type">
 												<input type="hidden" name="source_type" value="spreadsheet">
 												<i class="dropdown icon"></i>
 												<div class="default text">
-													<?php esc_html_e( 'Choose Source Type', 'sheetstowptable' ); ?></div>
+													<?php esc_html_e( 'Choose Source Type', 'sheets-to-wp-table-live-sync' ); ?>
+												</div>
 												<div class="menu">
 													<div class="item" data-value="spreadsheet">
 														<?php echo esc_html( 'Google Spreadsheet' ); ?>
@@ -142,8 +147,7 @@ $table_id = ! empty( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore
 											</div>
 										</div>
 
-										<div
-											class="col-12 file_input
+										<div class="col-12 file_input
 											<?php echo isset( $table_id ) && ! empty( $table_id ) ? 'col-md-9' : 'col-md-6'; ?>">
 											<div class="ui icon input">
 												<input required type="text" name="file_input" id="file_input"
@@ -162,19 +166,19 @@ $table_id = ! empty( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore
 
 						<section id="display_settings">
 							<div class="feature-container">
-								<?php swptls()->settings->displaySettingsHTML(); ?>
+								<?php gswpts()->settings->display_settingsHTML(); ?>
 							</div>
 						</section>
 
 						<section id="sort_filter">
 							<div class="feature-container">
-								<?php swptls()->settings->sortAndFilterHTML(); ?>
+								<?php gswpts()->settings->sortAndFilterHTML(); ?>
 							</div>
 						</section>
 
 						<section id="table_tools">
 							<div class="feature-container">
-								<?php swptls()->settings->tableToolsHTML() ?>
+								<?php gswpts()->settings->tableToolsHTML(); ?>
 							</div>
 						</section>
 					</div>
@@ -191,7 +195,7 @@ $table_id = ! empty( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore
 				<?php if ( isset( $table_id ) && ! empty( $table_id ) ) : ?>
 				<div class="ui segment gswpts_table_loader" style="z-index: -1;">
 					<div class="ui active inverted dimmer">
-						<div class="ui large text loader"><?php esc_html_e( 'Loading', 'sheetstowptable' ); ?></div>
+						<div class="ui large text loader"><?php esc_html_e( 'Loading', 'sheets-to-wp-table-live-sync' ); ?></div>
 					</div>
 					<p></p>
 					<p></p>
@@ -203,7 +207,7 @@ $table_id = ! empty( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore
 			<?php if ( ! isset( $table_id ) && empty( $table_id ) ) { ?>
 			<div class="bottom_next_btn">
 				<button class="ui orange button m-0 transition hidden next-setting bottom_btn" type="button"
-					req-type="<?php echo isset( $table_id ) && ! empty( $table_id ) ? 'save' : 'fetch' ?>">
+					req-type="<?php echo isset( $table_id ) && ! empty( $table_id ) ? 'save' : 'fetch'; ?>">
 					<span class="btn_text">
 						Next
 					</span>

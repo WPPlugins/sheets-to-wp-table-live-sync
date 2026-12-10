@@ -1,29 +1,30 @@
 <?php
 /**
- * Plugin Name:       Sheets To WP Table Live Sync
+ * Plugin Name:       FlexTable
  * Plugin URI:        https://wppool.dev/sheets-to-wp-table-live-sync/
  * Description:       Display Google Spreadsheet data to WordPress table in just a few clicks and keep the data always synced. Organize and display all your spreadsheet data in your WordPress quickly and effortlessly.
- * Version:           2.13.8
- * Requires at least: 5.0
- * Requires PHP:      5.4
+ * Version:           3.27.1
+ * Requires at least: 6.9
+ * Requires PHP:      7.2
  * Author:            WPPOOL
  * Author URI:        https://wppool.dev/
- * Text Domain:       sheetstowptable
+ * Text Domain:       sheets-to-wp-table-live-sync
+ * Domain Path:       /languages/
  * License:           GPL-2.0+
- * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
+ * License URI:       http://www.gnu.org/licenses/gpl-2.0.txts
  *
- * @package SWPTLS
+ * @package GSWPTS
  */
 
 // if direct access than exit the file.
 defined( 'ABSPATH' ) || exit;
 
-define( 'SWPTLS_VERSION', '2.13.8' );
-define( 'SWPTLS_BASE_PATH', plugin_dir_path( __FILE__ ) );
-define( 'SWPTLS_BASE_URL', plugin_dir_url( __FILE__ ) );
-define( 'SWPTLS_PLUGIN_FILE', __FILE__ );
-define( 'SWPTLS_PLUGIN_NAME', 'Sheets To WP Table Live Sync' );
+define( 'GSWPTS_VERSION', '3.27.1' );
+define( 'GSWPTS_BASE_PATH', plugin_dir_path( __FILE__ ) );
+define( 'GSWPTS_BASE_URL', plugin_dir_url( __FILE__ ) );
+define( 'GSWPTS_PLUGIN_FILE', __FILE__ );
+define( 'GSWPTS_PLUGIN_NAME', 'FlexTable' );
 
 // Define the class and the function.
-require_once dirname( __FILE__ ) . '/app/SWPTLS.php';
-swptls();
+require_once __DIR__ . '/app/GSWPTS.php';
+gswpts();
